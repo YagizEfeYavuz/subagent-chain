@@ -85,8 +85,10 @@ npm run validate-skills
 Herhangi bir bilgisayardan doğrudan GitHub üzerinden kurup AI araçlarına bağlayabilirsiniz:
 
 ```bash
-# Seçenek A: Doğrudan GitHub üzerinden (dünyanın her yerindeki PC'lerde çalışır)
-npm install -g github:YagizEfeYavuz/agent-orchestra
+# Seçenek A: Doğrudan GitHub üzerinden (allow-git=none kullanan npm 12+ dahil tüm sürümlerde çalışır)
+npm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz
+# Veya git kısayolu ile (npm 12+ üzerinde --allow-git=all gerekir):
+# npm install -g --allow-git=all github:YagizEfeYavuz/agent-orchestra
 agent-orchestra install --target all
 agent-orchestra doctor
 

@@ -85,8 +85,10 @@ npm run validate-skills
 Install globally on any computer from GitHub (or npm once published) and link into your AI runtimes in two commands:
 
 ```bash
-# Option A: Install directly from GitHub (works on any machine worldwide)
-npm install -g github:YagizEfeYavuz/agent-orchestra
+# Option A: Install directly from GitHub (works across all npm versions, including npm 12+ with allow-git=none)
+npm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz
+# Or with git shorthand (requires --allow-git=all on npm 12+):
+# npm install -g --allow-git=all github:YagizEfeYavuz/agent-orchestra
 agent-orchestra install --target all
 agent-orchestra doctor
 

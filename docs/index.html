@@ -833,8 +833,8 @@ Writers: 3 (auth, billing, notifications) · overlaps: 0 · status: PASS</pre>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="claude" data-i18n="in.tabClaude">Claude Code</button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="project" data-i18n="in.tabProject">Bootstrap repo</button>
             </div>
-            <pre class="install-box__pre"><code id="install-code"># Install globally from GitHub
-npm install -g github:YagizEfeYavuz/agent-orchestra
+            <pre class="install-box__pre"><code id="install-code"># Install globally from GitHub (works on npm 12+ too)
+npm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz
 
 # Link skills &amp; slash commands to all runtimes
 agent-orchestra install --target all
