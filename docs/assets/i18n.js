@@ -280,9 +280,9 @@
   };
 
   const installSnippets = {
-    all: `# Install globally from GitHub (works on npm 12+ too)\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\n\n# Link skills & slash commands to all runtimes\nagent-orchestra install --target all\nagent-orchestra doctor`,
-    antigravity: `# Link Antigravity plugin (~/.gemini/config/plugins/agent-orchestra)\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target antigravity\nagent-orchestra doctor`,
-    claude: `# Link Claude Code (~/.claude/commands & ~/.claude/skills)\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target claude\nagent-orchestra list`,
+    all: `# Option 1: Global install (add --allow-remote=all on npm 12+)\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target all && agent-orchestra doctor\n\n# Option 2: Universal fallback via git clone (works on all npm versions)\ngit clone https://github.com/YagizEfeYavuz/agent-orchestra.git && cd agent-orchestra && npm install && node bin/agent-orchestra.js install --target all`,
+    antigravity: `# Global install (add --allow-remote=all on npm 12+) & link Antigravity\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target antigravity && agent-orchestra doctor\n\n# Fallback via git clone:\ngit clone https://github.com/YagizEfeYavuz/agent-orchestra.git && cd agent-orchestra && npm install && node bin/agent-orchestra.js install --target antigravity`,
+    claude: `# Global install (add --allow-remote=all on npm 12+) & link Claude Code\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target claude && agent-orchestra list\n\n# Fallback via git clone:\ngit clone https://github.com/YagizEfeYavuz/agent-orchestra.git && cd agent-orchestra && npm install && node bin/agent-orchestra.js install --target claude`,
     project: `# Bootstrap AGENTS.md & .agent-orchestra.json in your repo\nagent-orchestra init /path/to/your-project\n\n# Score & check conflicts offline\nnpm run estimate -- examples/01-parallel-research/complexity-input.json\nnpm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json`
   };
 

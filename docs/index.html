@@ -833,12 +833,12 @@ Writers: 3 (auth, billing, notifications) · overlaps: 0 · status: PASS</pre>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="claude" data-i18n="in.tabClaude">Claude Code</button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="project" data-i18n="in.tabProject">Bootstrap repo</button>
             </div>
-            <pre class="install-box__pre"><code id="install-code"># Install globally from GitHub (works on npm 12+ too)
+            <pre class="install-box__pre"><code id="install-code"># Option 1: Global install (add --allow-remote=all on npm 12+)
 npm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz
+agent-orchestra install --target all &amp;&amp; agent-orchestra doctor
 
-# Link skills &amp; slash commands to all runtimes
-agent-orchestra install --target all
-agent-orchestra doctor</code></pre>
+# Option 2: Universal fallback via git clone (works on all npm versions)
+git clone https://github.com/YagizEfeYavuz/agent-orchestra.git &amp;&amp; cd agent-orchestra &amp;&amp; npm install &amp;&amp; node bin/agent-orchestra.js install --target all</code></pre>
             <div class="install-box__foot">
               <span class="install-box__icons"><img src="assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy"><img src="assets/icons/npm.svg" alt="" width="16" height="16" loading="lazy">ESM · Node.js &gt;= 18 · MIT</span>
               <button class="copy-btn" id="copy-install-btn" type="button" data-i18n="in.copy">Copy commands</button>
