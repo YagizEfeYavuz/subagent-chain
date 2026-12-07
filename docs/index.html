@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Orchestra: Multi-agent CLI for AI teams</title>
+<meta name="description" content="18 linked skills, 8 slash commands and 7 offline Node.js validators that score tasks, enforce file ownership and require fresh test proof.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent Orchestra: Multi-agent CLI for AI teams">
+<meta property="og:description" content="18 linked skills, 8 slash commands and 7 offline Node.js validators for multi-subagent workflows.">
+<meta property="og:image" content="share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<link rel="canonical" href="https://yagizefe-dev.github.io/agent-orchestra/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..700&family=Figtree:wght@400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.9;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/moments/counter-rolls/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+  /* High-contrast focus ring for floating pause discs */
+  button.loop-pause:focus-visible {
+    outline: 3px solid #2456d6;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #ffffff;
+  }
+
+  /* Language switch inside nav__actions */
+  .lang-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid var(--line-strong);
+    border-radius: var(--r-btn); background: transparent; color: var(--ink);
+    font: 500 14px/1 var(--font-mono); cursor: pointer; flex: none;
+    transition: background-color var(--dur, .2s) var(--ease, ease);
+  }
+  .lang-btn:hover { background: var(--surface); }
+  @media (max-width: 639px) {
+    .nav__bar { gap: 8px; }
+    .nav__logo { font-size: 16px; white-space: nowrap; }
+    .nav__actions { gap: 8px; }
+  }
+  @media (max-width: 360px) {
+    .nav__bar { gap: 6px; }
+    .nav__logo { font-size: 14px; gap: 5px; }
+    .nav__logo .mark:not(.mark--initial) { width: 16px; height: 16px; }
+    .nav:not(.is-open) .nav__actions .btn { padding-inline: 8px; font-size: 13px; }
+    .nav:not(.is-open) .nav__actions .btn .m-arrow { display: none; }
+  }
+
+  /* Hero: ink contrast on lead line + dark CLI window over lit gradient-mesh */
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero--centred .hero__window {
+    background: linear-gradient(155deg, #c6d3df 0%, #d6e0e9 54%, #b5c7d9 100%);
+  }
+  .ao-win {
+    background: #17181b; color: #eceef0; border-radius: 8px; overflow: hidden;
+    font: 400 13px/1.45 var(--font-text); text-align: left;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 24px 60px -24px rgb(0 0 0 / .65);
+  }
+  .ao-win__bar {
+    display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px;
+    border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 13px; color: #a7adb4;
+  }
+  .ao-win__bar b { color: #f2f3f5; font-weight: 500; }
+  .ao-win__bar .sp { flex: 1; }
+  .ao-win__dots { display: flex; gap: 6px; }
+  .ao-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: #3b3f46; }
+  .ao-win__body { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 360px; }
+  .ao-win__side {
+    border-right: 1px solid rgb(255 255 255 / .08); padding: 12px; display: grid; align-content: start; gap: 6px;
+  }
+  .ao-win__slbl { font-size: 12px; font-weight: 500; color: #8c929a; padding: 2px 8px 4px; }
+  .ao-wave { display: grid; gap: 2px; padding: 8px 10px; border-radius: 6px; }
+  .ao-wave.is-on { background: rgb(255 255 255 / .07); }
+  .ao-wave b { font-weight: 500; color: #f2f3f5; font-size: 13px; }
+  .ao-wave span { color: #99a0a8; font-size: 12px; font-family: var(--font-mono); }
+  .ao-win__main { padding: 14px 18px; display: grid; align-content: start; gap: 10px; min-width: 0; }
+  .ao-cmd {
+    padding: 9px 12px; border-radius: 6px; background: rgb(255 255 255 / .06);
+    font-family: var(--font-mono); font-size: 12.5px; color: #f4f5f7;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ao-cmd::before { content: "$ "; color: #78a5ff; }
+  .ao-log {
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px;
+    background: #1f2228; color: #d9dde2; font-family: var(--font-mono); font-size: 12px;
+  }
+  .ao-log::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5fb878; flex: none; }
+  .ao-acts { display: flex; gap: 8px; padding-top: 2px; }
+  .ao-acts span {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
+    border-radius: 4px; font-size: 13px; font-weight: 500; background: #2456d6; color: #ffffff;
+  }
+  .ao-acts span + span { background: rgb(255 255 255 / .09); color: #e9ecee; }
+  @media (max-width: 639px) {
+    .ao-win__body { grid-template-columns: minmax(0, 1fr); }
+    .ao-win__side, .ao-win__bar .sp ~ span, .ao-log--extra { display: none; }
+    .ao-win__main { padding: 12px 14px; }
+    .ao-cmd { white-space: normal; font-size: 12px; }
+  }
+
+  /* Section 2: app-frame recipe (sections-library.md) */
+  .app.ui {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    margin-top: var(--s-7); background: var(--u-bg);
+    border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow);
+  }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 64px;
+    background: linear-gradient(transparent, var(--u-bg)); pointer-events: none;
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Section 3: counter-rolls stats on the 12-column grid */
+  .stats { margin-top: var(--s-4); row-gap: var(--s-3); }
+  .stat { border-top: 1px solid var(--line); padding-top: var(--s-3); display: grid; gap: var(--s-1); align-content: start; min-width: 0; overflow: hidden; }
+  .stat .t-stat { margin: 0; font-family: var(--font-display); }
+  .stat p { margin: 0; color: var(--ink); }
+  #workflow .frame--split { min-height: 268px; background: var(--bg); border: 1px solid var(--line); }
+  #workflow .dg { height: 100%; min-height: 266px; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #workflow .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #workflow .stats > .stat { grid-column: auto; }
+    #workflow .frame--split { min-height: 280px; }
+    #workflow .dg { min-height: 278px; }
+  }
+  @media (max-width: 639px) {
+    #workflow .section-head { margin-bottom: var(--s-3); }
+    #workflow .frame--split { min-height: max(300px, var(--dg-min, 300px)); }
+    #workflow .dg { min-height: 0; }
+    #workflow .stats { margin-top: var(--s-3); row-gap: var(--s-1); }
+    #workflow .stat { padding-top: var(--s-2); display: flex; align-items: baseline; gap: var(--s-3); }
+    #workflow .stat .t-stat { min-width: 40px; font-size: 22px; }
+    #workflow .stat p:last-child { font-size: 14px; line-height: 1.3; }
+  }
+
+  /* Restore one-section-per-screen heights on bg-band and bg-dots */
+  #rules, #examples {
+    padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+    align-content: start;
+    --g-screen: calc(var(--h, 1) * 100svh);
+  }
+  @media (max-width: 639px) {
+    #rules, #examples { --g-screen: calc(var(--hm, var(--h, 1)) * 100lvh); }
+  }
+
+  /* Section 4: features-2x2 panel heights */
+  #rules .panel { --p-h: 356px; }
+  #rules .dg { height: 100%; min-height: 356px; }
+  #rules .dg, #rules .dg * { transition: none !important; }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #rules .panel { --p-h: 252px; }
+    #rules .dg { min-height: 252px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #rules { --h: 2; }
+    #rules .panel { --p-h: 360px; }
+    #rules .dg { min-height: 360px; }
+  }
+  @media (max-width: 639px) {
+    #rules .panel { --p-h: 192px; }
+    #rules .dg { min-height: 192px; }
+    #rules .stage { --fade-h: 20px; }
+    #rules .ui-diff__ln:nth-child(n+5) { display: none; }
+  }
+
+  /* Section 5: tabs-tour directory frame (high contrast white card with real icons) */
+  #skills .frame--split {
+    --ratio: 0px; min-height: 576px; background: #ffffff; color: var(--ink);
+    border: 1px solid var(--line); padding: var(--s-6); display: grid; align-content: start;
+  }
+  .dir-list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .dir-list li {
+    display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px var(--s-3);
+    padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center;
+  }
+  .dir-list li:last-child { border-bottom: 0; }
+  .dir-list img { grid-row: 1 / span 2; width: 18px; height: 18px; align-self: start; margin-top: 2px; }
+  .dir-list code { font-family: var(--font-mono); font-size: 13.5px; color: var(--ink); font-weight: 500; }
+  .dir-list span { grid-column: 2 / -1; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .dir-list em { font-style: normal; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); font-weight: 500; background: var(--p-surface); padding: 2px 7px; border-radius: 3px; }
+  @media (max-width: 639px) {
+    #skills .section-head { margin-bottom: var(--s-3); }
+    #skills .frame--split { min-height: 280px; padding: var(--s-3) var(--s-4); }
+    .dir-list li { padding: 8px 0; }
+    .dir-list li:nth-child(n+4) { display: none; }
+  }
+
+  /* Section 6: examples split + CLI output visual panel */
+  .ex-ico { width: 20px; height: 20px; flex: none; margin-right: 10px; vertical-align: -4px; }
+  .ex-preview {
+    background: #17181b; color: #eceef0; border-radius: var(--r-lg);
+    border: 1px solid rgb(255 255 255 / .09); overflow: hidden;
+    display: grid; grid-template-rows: auto 1fr; min-height: 492px;
+  }
+  .ex-preview__bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; border-bottom: 1px solid rgb(255 255 255 / .08); background: #1e2025;
+    font: 500 13px/1 var(--font-mono); color: #d8dde4;
+  }
+  .ex-preview__pre {
+    margin: 0; padding: 20px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+    font: 400 13px/1.68 var(--font-mono); color: #e8ecf1;
+  }
+  @media (max-width: 639px) {
+    #examples .section-head { margin-bottom: var(--s-3); }
+    #examples .rows li { padding-block: 8px; }
+    #examples .rows li p { font-size: 14px; line-height: 1.35; }
+    .ex-preview { min-height: 220px; }
+    .ex-preview__pre { padding: 12px 14px; font-size: 11.5px; line-height: 1.5; }
+  }
+
+  /* Section 7: Install CLI interactive box */
+  .install-box {
+    background: #17181b; color: #eceef0; border-radius: var(--r-lg);
+    border: 1px solid rgb(255 255 255 / .09); overflow: hidden;
+    display: grid; grid-template-rows: auto 1fr auto; min-height: 486px;
+  }
+  .install-box__tabs {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 10px 14px;
+    border-bottom: 1px solid rgb(255 255 255 / .08); background: #1e2025;
+  }
+  .install-tab {
+    height: 36px; padding: 0 11px; border: 0; border-radius: 4px; cursor: pointer;
+    background: transparent; color: #b8bec6; font: 500 13.5px/1 var(--font-text);
+  }
+  .install-tab[aria-selected="true"] { background: #2456d6; color: #ffffff; }
+  .install-box__pre {
+    margin: 0; padding: 22px 20px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+    font: 400 13px/1.75 var(--font-mono); color: #e8ecf1;
+  }
+  .install-box__foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; border-top: 1px solid rgb(255 255 255 / .08); background: #1c1e22;
+    font-size: 13px; color: #b8bec6;
+  }
+  .install-box__icons { display: inline-flex; align-items: center; gap: 8px; }
+  .copy-btn {
+    height: 38px; padding: 0 14px; border: 1px solid rgb(255 255 255 / .22);
+    border-radius: 4px; background: #262930; color: #ffffff;
+    font: 500 13.5px/1 var(--font-text); cursor: pointer;
+  }
+  .copy-btn:hover { background: #323640; }
+  @media (max-width: 639px) {
+    #install .section-head { margin-bottom: var(--s-3); }
+    #install .rows li { padding-block: 7px; }
+    .install-box { min-height: 240px; }
+    .install-box__pre { padding: 12px 14px; font-size: 12px; line-height: 1.5; }
+  }
+
+  /* Section 8: FAQ + runtime spec panel (aligned to page split line span-5 / span-6 start-7) */
+  .faq-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: var(--s-6); display: grid; gap: var(--s-5); align-content: start;
+  }
+  .faq-card__icons { display: flex; align-items: center; gap: var(--s-4); }
+  .faq-card__tile {
+    width: 44px; height: 44px; border-radius: var(--r-sm); background: #ffffff;
+    border: 1px solid var(--line); display: grid; place-items: center;
+  }
+  .faq-card__meta { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  .faq-card__meta li { display: flex; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: 15px; }
+  .faq-card__meta b { font-weight: 500; font-family: var(--font-mono); font-size: 13.5px; }
+  #faq .faq { gap: var(--s-3); }
+  #faq .faq__item { padding-top: var(--s-3); }
+  #faq .faq__item h3 { font-size: 18px; }
+  #faq .faq__item p { font-size: 15px; line-height: 1.45; }
+  @media (max-width: 639px) {
+    #faq .section-head { margin-bottom: var(--s-2); }
+    #faq .faq { gap: var(--s-2); }
+    #faq .faq__item { padding-top: var(--s-2); }
+    #faq .faq__item h3 { font-size: 16px; }
+    #faq .faq__item p { font-size: 14px; line-height: 1.38; }
+    .faq-card { padding: var(--s-3) var(--s-4); gap: var(--s-2); }
+    .faq-card__meta { display: none; }
+  }
+
+  /* Close wordmark sized for 15 characters ("Agent Orchestra") without clipping top or right */
+  footer.closing .close__word {
+    font-size: clamp(28px, 8vw, 118px);
+    line-height: 1.05;
+    max-width: 100%;
+    overflow: visible;
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: palette stone-blueprint (warm stone ground and blueprint blue accent answer an offline engineering CLI and specification workflow), type sora, radius sharp, hero centred, nav nav-centre, close close-word, footer footer-columns, rhythm surface-pairs, buttons arrow, mark dots, ground sky, effect gradient-mesh (hero), backgrounds rules:bg-band examples:bg-dots
+     moments: counter-rolls (#workflow) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Agent Orchestra</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#workspace"><span data-i18n="nav.workspace">Workspace</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Orchestration</p>
+              <a href="#workspace">Wave runner<span>Score tasks and launch waves</span></a>
+              <a href="#workflow">Adaptive scaling<span>Formula driven by independence</span></a>
+              <a href="#rules">Core rules<span>Ownership, review and test proof</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Toolkit</p>
+              <a href="#skills">18 Skills<span>Linked phase-by-phase graph</span></a>
+              <a href="#examples">Worked examples<span>Four runnable repo scenarios</span></a>
+              <a href="#install">Offline CLI<span>Node.js 18+ with zero API calls</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#workflow" data-i18n="nav.workflow">Scaling</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rules" data-i18n="nav.rules">Rules</a></div>
+      <div class="nav__item"><a class="nav__link" href="#skills" data-i18n="nav.skills">Skills</a></div>
+      <div class="nav__item"><a class="nav__link" href="#examples" data-i18n="nav.examples">Examples</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language to Turkish">TR</button>
+      <a class="btn btn--primary" href="#install"><span data-i18n="nav.install">Install CLI</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SCREEN 1: HERO (centred, 1 screen) -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#install"><span data-i18n="hero.pill1">v1.0.0 · MIT License</span><span class="muted" data-i18n="hero.pill2">Node.js 18+ · offline CLI</span></a>
+        <h1 id="hero-h" data-i18n="hero.h1">Multi-agent CLI for AI teams</h1>
+        <p class="hero__lead" data-i18n="hero.lead">18 linked skills, 8 slash commands and 7 offline validators that score tasks, enforce file ownership and require fresh test proof.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#install"><span data-i18n="hero.cta1">Install CLI</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/YagizEfe-dev/agent-orchestra" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">See GitHub repo</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="42" role="img" aria-label="Agent Orchestra CLI scoring a three-module refactor, checking file conflicts and dispatching Wave 1">
+        <div class="ly-piece ao-win" aria-hidden="true">
+          <div class="ao-win__bar">
+            <span class="ao-win__dots"><i></i><i></i><i></i></span>
+            <span><b data-i18n="hero.winBar">agent-orchestra · Wave 1</b></span>
+            <span class="sp"></span>
+            <span data-i18n="hero.winMeta">0 conflicts · exit 0</span>
+          </div>
+          <div class="ao-win__body">
+            <div class="ao-win__side">
+              <div class="ao-win__slbl" data-i18n="hero.sideTitle">Active waves</div>
+              <div class="ao-wave is-on"><b data-i18n="hero.w1">Wave 1 · 3 coders</b><span data-i18n="hero.w1s">auth, billing, notify</span></div>
+              <div class="ao-wave"><b data-i18n="hero.w2">Stage 1 · Spec check</b><span data-i18n="hero.w2s">Passed on 3 diffs</span></div>
+              <div class="ao-wave"><b data-i18n="hero.w3">Wave 2 · App wiring</b><span data-i18n="hero.w3s">Queued · src/app.js</span></div>
+            </div>
+            <div class="ao-win__main" data-ly-steps="900">
+              <div class="ao-cmd" data-i18n="hero.cmd">/scoreandopensubagents Refactor auth, billing and notifications</div>
+              <div class="ao-log" data-step data-i18n="hero.step1">estimate-complexity -&gt; Score 4 (13/18) · recommend-agent-count -&gt; 3 agents</div>
+              <div class="ao-log ao-log--extra" data-step data-i18n="hero.step2">check-conflicts ownership-plan.json -&gt; 0 write overlaps · 3 briefs validated</div>
+              <div class="ao-acts" data-step><span data-i18n="hero.act1">Dispatch Wave 1</span><span data-i18n="hero.act2">Inspect plan</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SCREEN 2: APP-FRAME (1 screen, plain) -->
+  <section class="section" id="workspace" aria-labelledby="workspace-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="workspace-h" class="span-5" data-i18n="ws.h2">Agent Orchestra wave runner</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead" data-i18n="ws.p">Every task runs through complexity scoring, dynamic agent scaling and exclusive write ownership before a worker edits code.</p>
+          <p><a class="link" href="#rules" data-i18n="ws.link">Inspect the 4 rules</a></p>
+        </div>
+      </div>
+
+      <div class="ui app fill" role="img" aria-label="Agent Orchestra workspace showing active subagent runs beside a live five-step orchestration pipeline" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Running" data-done="Verified">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Agent Orchestra <i>/</i> <b>Runs</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Waves<em>4</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Review<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Merged<em>14</em></span>
+                <span class="ui-win__label">Tiers</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>strong</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>medium</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>fast</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Agent</span><span>Scope</span><span>Gate</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">A1</span><span class="ui-win__who">coder-auth</span><span class="ui-win__sub">src/auth/* · Score 4</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">1m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">A2</span><span class="ui-win__who">coder-billing</span><span class="ui-win__sub">src/billing/* · Wave 1</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">A3</span><span class="ui-win__who">coder-notify</span><span class="ui-win__sub">src/notify/* · Wave 1</span><span class="ui-win__st" data-st>Running</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">R1</span><span class="ui-win__who">reviewer-spec</span><span class="ui-win__sub">Stage 1 compliance</span><span class="ui-win__st is-you" data-st>Review</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">R2</span><span class="ui-win__who">reviewer-code</span><span class="ui-win__sub">Stage 2 quality check</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">5m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">W2</span><span class="ui-win__who">coder-app</span><span class="ui-win__sub">src/app.js · Wave 2</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">6m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">T1</span><span class="ui-win__who">test-writer</span><span class="ui-win__sub">tests/e2e/webhooks.test.js</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">9m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">S1</span><span class="ui-win__who">summarizer</span><span class="ui-win__sub">examples/01 map-reduce</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">14m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">D1</span><span class="ui-win__who">debugger-logs</span><span class="ui-win__sub">3 -> 8 dynamic scale</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">19m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+            <div class="ui-pipe__head">
+              <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+              <span class="ui-pipe__repo">agent-orchestra</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
+              <span class="ui-pipe__run">#42</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>18s</span></span>
+              <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Verified">Running</span>
+            </div>
+            <div class="ui-pipe__commit">
+              <span class="ui-avatar" data-tone="4">AO</span>
+              <span class="ui-pipe__msg">/scoreandopensubagents · Wave 1</span>
+              <code class="ui-pipe__sha">score-4</code>
+              <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Re-run">Cancel</button>
+            </div>
+            <ol class="ui-pipe__steps">
+              <li class="ui-pipe__step is-done" data-step="score"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="nodejs" src="assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy"></span><span class="ui-pipe__nm">Score</span></span><code class="ui-pipe__cmd">npm run estimate</code><span class="ui-pipe__time" data-time>1s</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step is-done" data-step="scale"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="nodejs" src="assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy"></span><span class="ui-pipe__nm">Scale</span></span><code class="ui-pipe__cmd">npm run scale</code><span class="ui-pipe__time" data-time>1s</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step is-run" data-step="conflicts" style="--k:0.65"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="git" src="assets/icons/git.svg" alt="" width="16" height="16" loading="lazy"></span><span class="ui-pipe__nm">Check</span></span><code class="ui-pipe__cmd">npm run check-conflicts</code><span class="ui-pipe__time" data-time="2s">1s</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step" data-step="review"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="github" src="assets/icons/github.svg" alt="" width="16" height="16" loading="lazy"></span><span class="ui-pipe__nm">Spec</span></span><code class="ui-pipe__cmd">/review-agents</code><span class="ui-pipe__time" data-time="6s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+              <li class="ui-pipe__step" data-step="verify"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="npm" src="assets/icons/npm.svg" alt="" width="16" height="16" loading="lazy"></span><span class="ui-pipe__nm">Verify</span></span><code class="ui-pipe__cmd">npm test</code><span class="ui-pipe__time" data-time="8s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+            </ol>
+            <div class="ui-pipe__log" aria-hidden="true">
+              <span class="ui-pipe__line" data-step="score"><b>$</b>node scripts/estimate-complexity.js complexity-input.json</span>
+              <span class="ui-pipe__line" data-step="score">Normalized score: 4 / 5 across 6 dimensions (13/18)</span>
+              <span class="ui-pipe__line" data-step="scale"><b>$</b>node scripts/recommend-agent-count.js --score 4 --subtasks 3</span>
+              <span class="ui-pipe__line" data-step="scale">Score 4, 3 independent subtask(s), cap 8 -&gt; launching 3 agent(s)</span>
+              <span class="ui-pipe__line is-on" data-step="conflicts"><b>$</b>node scripts/check-conflicts.js ownership-plan.json</span>
+              <span class="ui-pipe__line is-on" data-step="conflicts">Checked 3 writers, 0 write-write overlaps, conflict_cap = 3</span>
+              <span class="ui-pipe__line" data-step="review"><b>$</b>/review-agents --stages 1,2</span>
+              <span class="ui-pipe__line" data-step="review">Stage 1 Spec Compliance: PASS · Stage 2 Quality: PASS</span>
+              <span class="ui-pipe__line" data-step="verify"><b>$</b>npm test &amp;&amp; npm run validate-skills</span>
+              <span class="ui-pipe__line" data-step="verify">All 18 skills reachable, exit code 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: WORKFLOW & SCALING (1 screen, ground-surface, counter-rolls moment + lanes diagram) -->
+  <section class="section ground-surface" id="workflow" aria-labelledby="workflow-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="workflow-h" data-i18n="wf.h2">Adaptive agent scaling formula</h2>
+            <p data-i18n="wf.p">Agent count follows min(independent subtasks, budget cap, conflict cap, model limit). Overflow moves into ordered waves without touching shared files.</p>
+          </div>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram>
+            <script type="application/json">
+            {
+              "layout": "lanes",
+              "curve": "curve",
+              "ground": "dots",
+              "alt": "A written spec feeds the Scaler, which dispatches three conflict-free lanes for auth, billing and notify before verified merge.",
+              "input": { "label": "Spec", "icon": "ui:file-text", "meta": "1 to 5" },
+              "core": { "label": "Scaler", "icon": "ui:cpu" },
+              "lanes": [
+                { "label": "auth", "icon": "javascript", "meta": "wave 1", "done": true },
+                { "label": "billing", "icon": "javascript", "meta": "wave 1", "done": true },
+                { "label": "notify", "icon": "javascript", "meta": "wave 1", "done": true }
+              ],
+              "output": { "label": "Merge", "icon": "git", "done": true },
+              "motion": { "cycle": 3.2 }
+            }
+            </script>
+          </div>
+        </div>
+      </div>
+      <div class="grid stats" data-moment="counter-rolls">
+        <div class="stat span-3"><p class="t-stat">18</p><p class="t-small" data-i18n="wf.c1">interconnected skills in one chain</p></div>
+        <div class="stat span-3"><p class="t-stat">8</p><p class="t-small" data-i18n="wf.c2">operational slash commands</p></div>
+        <div class="stat span-3"><p class="t-stat">7</p><p class="t-small" data-i18n="wf.c3">offline Node.js CLI validators</p></div>
+        <div class="stat span-3"><p class="t-stat">5</p><p class="t-small" data-i18n="wf.c4">role templates for subagent briefs</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 & 5: FOUR RULES (features-2x2, 2 screens .g2, bg-band) -->
+  <section class="section g2 bg-band" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="rules-h"><span data-i18n="rules.h2">Four Agent Orchestra rules.</span> <span class="muted" data-i18n="rules.h2m">Offline CLI verification.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3 data-i18n="rules.r1h">7 offline CLI validators</h3>
+            <p data-i18n="rules.r1p">Node.js scripts validate briefs, ownership plans, logs and skill links with zero network calls.</p>
+            <div class="panel">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:20px" data-ui-loop>
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-term__title">orchestra</span>
+                    <span class="ui-meta">node 22</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                  </div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/orchestra</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>npm test</span></div>
+                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 checks</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">skills/ (18 nodes)</span><span class="ui-term__n">ok</span><span class="ui-term__t">42ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">check-conflicts.js</span><span class="ui-term__n">0</span><span class="ui-term__t">18ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">validate-brief.js</span><span class="ui-term__n">5</span><span class="ui-term__t">24ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">vitest run</span><span class="ui-term__n">pass</span><span class="ui-term__t">610ms</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Exit 0</b><span class="ui-term__dim">offline</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3 data-i18n="rules.r2h">Two-stage code review</h3>
+            <p data-i18n="rules.r2p">Score 4 and 5 changes pass Stage 1 spec compliance before Stage 2 code quality review.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-corner fit" style="--fit-max:480px;--ax:32px;--ay:32px;--ay-sm:20px">
+                <div class="ui ui-panel ui-diff" data-ui="diff-review">
+                  <div class="ui-diff__head">
+                    <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+                    <span class="ui-diff__tool" aria-hidden="true"><img data-icon="javascript" src="assets/icons/javascript.svg" alt="" width="16" height="16" loading="lazy"></span>
+                    <span class="ui-diff__repo">orchestra</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+                    <span class="ui-diff__path"><span class="ui-diff__dir">scripts/</span><b>scale.js</b></span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+2</span><span class="ui-diff__now">+3</span></b><b class="is-del"><span class="ui-diff__was">&minus;1</span><span class="ui-diff__now">&minus;1</span></b></span>
+                  </div>
+                  <div class="ui-diff__hunk"><span>@@ -44,6 +44,7 @@</span> <em class="ui-diff__sig">function cap(n, cfg) {</em></div>
+                  <div class="ui-diff__lines">
+                    <div class="ui-diff__ln"><i>44</i><i>44</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> c = <span class="f">min</span>(cfg.budget, cfg.conflict);</span></div>
+                    <div class="ui-diff__ln is-target" data-diff-target><i>45</i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> <span class="f">min</span>(n, <mark class="ui-diff__w">cfg.max</mark>);</span></div>
+                    <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> <span class="f">min</span>(n, c, <mark class="ui-diff__w">cfg.max</mark>);</span></div></div>
+                    <div class="ui-diff__thread">
+                      <div class="ui-diff__by">
+                        <span class="ui-avatar" data-tone="3">S1</span>
+                        <span class="ui-diff__name">Stage 1 · Spec</span>
+                        <span class="ui-diff__time">now</span>
+                        <span class="ui-spacer"></span>
+                        <span class="ui-diff__act" data-diff-act>
+                          <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply fix</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                          <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
+                        </span>
+                      </div>
+                      <div class="ui-diff__msg">Apply <code>c</code> so conflict caps hold.</div>
+                    </div>
+                    <div class="ui-diff__ln"><i>46</i><i>46</i><span class="ui-diff__code" data-i="0">}</span></div>
+                    <div class="ui-diff__ln"><i>47</i><i>47</i><span class="ui-diff__code" data-i="0"><span class="k">export default</span> cap;</span></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3 data-i18n="rules.r3h">5 pre-flight dispatch gates</h3>
+          <p data-i18n="rules.r3p">Subagents start only after specs freeze, caps compute and write ownership clears every file.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:calc(100% - 258px);--ay-sm:24px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head">
+                  <div class="ui-title">Pre-flight wave gates</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>4 of 5</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Freeze written spec via brainstorming</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Score 1-5 across 6 dimensions</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Verify zero write-write overlaps</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Validate 3 coder briefs with CLI</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Collect fresh test exit code 0</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open span-6">
+          <h3 data-i18n="rules.r4h">Agent Orchestra runtime setup</h3>
+          <p data-i18n="rules.r4p">One install command wires skills and slash commands into Antigravity, Claude Code and local repos.</p>
+          <div class="panel">
+            <div class="dg" data-diagram data-dg-still>
+              <script type="application/json">
+              {
+                "layout": "hub",
+                "ground": "rings",
+                "alt": "Agent Orchestra connects Node.js, GitHub, Git, npm, JavaScript and Markdown across Antigravity and Claude Code runtimes.",
+                "center": { "label": "Orchestra", "icon": "ui:layers" },
+                "spokes": [
+                  { "label": "Node.js", "icon": "nodejs" },
+                  { "label": "GitHub", "icon": "github" },
+                  { "label": "Git", "icon": "git" },
+                  { "label": "npm", "icon": "npm" },
+                  { "label": "ESM JS", "icon": "javascript" },
+                  { "label": "SKILL.md", "icon": "md" }
+                ],
+                "motion": { "pulse": "none" }
+              }
+              </script>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: SKILLS & COMMANDS (tabs-tour, 1 screen, plain) -->
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="skills-h" data-i18n="sk.h2">18 skills and 8 slash commands</h2>
+            <p data-i18n="sk.p">Every skill owns one phase and points directly to the next step in the graph.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Skill phases">
+            <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="sk-p1 sk-s1" id="sk-t1" data-i18n="sk.t1">Plan and score</button>
+            <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="sk-p2 sk-s2" id="sk-t2" data-i18n="sk.t2">Scale and brief</button>
+            <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="sk-p3 sk-s3" id="sk-t3" data-i18n="sk.t3">Dispatch and merge</button>
+            <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="sk-p4 sk-s4" id="sk-t4" data-i18n="sk.t4">Debug and author</button>
+          </div>
+          <div id="sk-p1" role="tabpanel" aria-labelledby="sk-t1" class="stack-4">
+            <p data-i18n="sk.tp1">Clarify ambiguous goals into a written spec, score 6 dimensions from 1 to 5, and decompose into an atomic DAG.</p>
+            <p><a class="link" href="https://github.com/YagizEfe-dev/agent-orchestra/blob/main/skills/using-agent-orchestra/SKILL.md" target="_blank" rel="noopener noreferrer" data-i18n="sk.link">Read skill map on GitHub</a></p>
+          </div>
+          <div id="sk-p2" role="tabpanel" aria-labelledby="sk-t2" class="stack-4" hidden>
+            <p data-i18n="sk.tp2">Compute safe concurrency from caps, enforce exclusive write ownership, route strong/medium/fast tiers and author role briefs.</p>
+            <p><a class="link" href="https://github.com/YagizEfe-dev/agent-orchestra/blob/main/skills/adaptive-agent-scaling/SKILL.md" target="_blank" rel="noopener noreferrer" data-i18n="sk.link">Read skill map on GitHub</a></p>
+          </div>
+          <div id="sk-p3" role="tabpanel" aria-labelledby="sk-t3" class="stack-4" hidden>
+            <p data-i18n="sk.tp3">Launch conflict-free waves, run Stage 1 spec and Stage 2 quality reviews, and merge only with fresh test proof.</p>
+            <p><a class="link" href="https://github.com/YagizEfe-dev/agent-orchestra/blob/main/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener noreferrer" data-i18n="sk.link">Read skill map on GitHub</a></p>
+          </div>
+          <div id="sk-p4" role="tabpanel" aria-labelledby="sk-t4" class="stack-4" hidden>
+            <p data-i18n="sk.tp4">Diagnose retries, stalls and token spikes from JSON logs, apply the 3-strike ladder and author new verified skills.</p>
+            <p><a class="link" href="https://github.com/YagizEfe-dev/agent-orchestra/blob/main/skills/debugging-agent-systems/SKILL.md" target="_blank" rel="noopener noreferrer" data-i18n="sk.link">Read skill map on GitHub</a></p>
+          </div>
+        </div>
+
+        <div class="ui ui-dir frame frame--split span-6 start-7">
+          <div id="sk-s1" role="region" aria-label="Plan and score skills">
+            <ul class="dir-list">
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>using-agent-orchestra</code><em>Entry</em><span>Single-page skill map and mandatory routing decision tree</span></li>
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>agent-brainstorming</code><em>Spec</em><span>Clarify ambiguous requests and freeze a written spec before dispatch</span></li>
+              <li><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy"><code>task-complexity-scoring</code><em>1 to 5</em><span>Score tasks across 6 normalized dimensions (0-3 each)</span></li>
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>task-decomposition</code><em>DAG</em><span>Split specs into atomic independent and dependent nodes</span></li>
+              <li><img src="assets/icons/git.svg" alt="" width="18" height="18" loading="lazy"><code>/plan-agents</code><em>Command</em><span>Run brainstorming, scoring, scaling and ownership checks in sequence</span></li>
+            </ul>
+          </div>
+          <div id="sk-s2" role="region" aria-label="Scale and brief skills" hidden>
+            <ul class="dir-list">
+              <li><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy"><code>adaptive-agent-scaling</code><em>/scale-agents</em><span>Size concurrency from caps, waves and mid-flight triggers</span></li>
+              <li><img src="assets/icons/git.svg" alt="" width="18" height="18" loading="lazy"><code>file-ownership-and-conflicts</code><em>CLI check</em><span>Enforce exclusive write ownership and compute conflict_cap</span></li>
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>orchestration-patterns</code><em>Topology</em><span>Choose worker, pipeline, debate/ensemble or map-reduce</span></li>
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>model-routing-and-cost</code><em>3 tiers</em><span>Route across strong, medium and fast vendor-agnostic tiers</span></li>
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>writing-agent-briefs</code><em>5 templates</em><span>Author self-contained role briefs plus context-management rules</span></li>
+            </ul>
+          </div>
+          <div id="sk-s3" role="region" aria-label="Dispatch and merge skills" hidden>
+            <ul class="dir-list">
+              <li><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy"><code>dispatching-parallel-agents</code><em>/dispatch</em><span>Launch conflict-free waves within active concurrency caps</span></li>
+              <li><img src="assets/icons/javascript.svg" alt="" width="18" height="18" loading="lazy"><code>subagent-driven-development</code><em>/review-agents</em><span>Implement code with Stage 1 spec and Stage 2 quality review</span></li>
+              <li><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy"><code>handoff-protocols</code><em>JSON</em><span>Standardize evidence-backed handoff payloads between workers</span></li>
+              <li><img src="assets/icons/git.svg" alt="" width="18" height="18" loading="lazy"><code>result-merging</code><em>/checkandmerge</em><span>Aggregate verified diffs and catch semantic or file conflicts</span></li>
+              <li><img src="assets/icons/npm.svg" alt="" width="18" height="18" loading="lazy"><code>verification-before-completion</code><em>Gate</em><span>Require fresh command output, exit code 0 or test counts</span></li>
+            </ul>
+          </div>
+          <div id="sk-s4" role="region" aria-label="Debug and author skills" hidden>
+            <ul class="dir-list">
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>failure-recovery</code><em>3-strike</em><span>Escalate cleanly: fix brief -&gt; split task -&gt; takeover or stop</span></li>
+              <li><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy"><code>debugging-agent-systems</code><em>/debug-agents</em><span>Inspect structured JSON logs for retries, stalls and token spikes</span></li>
+              <li><img src="assets/icons/md.svg" alt="" width="18" height="18" loading="lazy"><code>writing-skills</code><em>Meta</em><span>Author new skills using baseline vs. with-skill tests</span></li>
+              <li><img src="assets/icons/git.svg" alt="" width="18" height="18" loading="lazy"><code>/scoreandopensubagents</code><em>One-shot</em><span>Score, scale, check conflicts and open subagents in one flow</span></li>
+              <li><img src="assets/icons/nodejs.svg" alt="" width="18" height="18" loading="lazy"><code>/debugandrecover</code><em>One-shot</em><span>Analyze JSON logs, isolate anomalies and execute recovery</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: WORKED EXAMPLES (1 screen, bg-dots) -->
+  <section class="section bg-dots" id="examples" aria-labelledby="examples-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="examples-h" data-i18n="ex.h2">4 worked repository examples</h2>
+            <p data-i18n="ex.p">Run every CLI validator against the bundled JSON plans, briefs and execution logs right after cloning.</p>
+          </div>
+          <ul class="rows">
+            <li>
+              <span class="rows__name"><img class="ex-ico" src="assets/icons/md.svg" alt="" width="20" height="20" loading="lazy"><span data-i18n="ex.e1n">01 · Parallel Research</span></span>
+              <span class="rows__value" data-i18n="ex.e1v">4 -&gt; 1 agents</span>
+            </li>
+            <li>
+              <span class="rows__name"><img class="ex-ico" src="assets/icons/git.svg" alt="" width="20" height="20" loading="lazy"><span data-i18n="ex.e2n">02 · Multi-Module Refactor</span></span>
+              <span class="rows__value" data-i18n="ex.e2v">2 waves · 0 conflicts</span>
+            </li>
+            <li>
+              <span class="rows__name"><img class="ex-ico" src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy"><span data-i18n="ex.e3n">03 · External API Integration</span></span>
+              <span class="rows__value" data-i18n="ex.e3v">Score 4 · 3 agents</span>
+            </li>
+            <li>
+              <span class="rows__name"><img class="ex-ico" src="assets/icons/nodejs.svg" alt="" width="20" height="20" loading="lazy"><span data-i18n="ex.e4n">04 · Dynamic Mid-Flight Scaling</span></span>
+              <span class="rows__value" data-i18n="ex.e4v">3 -&gt; 8 agents</span>
+            </li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <div class="ui ui-example ex-preview" role="img" aria-label="CLI output from example 04 showing dynamic scaling from 3 to 8 agents with zero conflicts">
+            <div class="ex-preview__bar">
+              <span>examples/04-dynamic-scaling-3-to-8</span>
+              <span>exit 0</span>
+            </div>
+            <pre class="ex-preview__pre">$ npm run analyze -- examples/04-dynamic-scaling-3-to-8/agent-logs.json
+Runs inspected: 3 · retries detected: 2 · new subtasks: 5
+Trigger: mid-flight scale-up recommended (/scale-agents)
+
+$ npm run scale -- --score 4 --subtasks 8 --max-agents 8 --conflict-cap 8
+Score 4, 8 independent subtask(s), cap 8 -&gt; launching 8 agent(s).
+
+$ npm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json
+Writers: 3 (auth, billing, notifications) · overlaps: 0 · status: PASS</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 8: INSTALL CLI (1 screen, plain) -->
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="install-h" data-i18n="in.h2">Install the Agent Orchestra CLI</h2>
+            <p data-i18n="in.p">Requires Node.js 18 or newer and your own AI coding runtime. Runs completely offline with zero telemetry or API keys.</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name" data-i18n="in.h1n">agent-orchestra list</span><p data-i18n="in.h1d">Print all 18 skills and 8 slash commands</p></li>
+            <li><span class="rows__name" data-i18n="in.h2n">agent-orchestra doctor</span><p data-i18n="in.h2d">Check Node version, skill graph and installs</p></li>
+            <li><span class="rows__name" data-i18n="in.h3n">agent-orchestra init</span><p data-i18n="in.h3d">Create AGENTS.md and .agent-orchestra.json</p></li>
+          </ul>
+        </div>
+
+        <div class="span-6 start-7">
+          <div class="ui ui-install install-box">
+            <div class="install-box__tabs" role="tablist" aria-label="Install target">
+              <button class="install-tab" type="button" role="tab" aria-selected="true" data-install-tab="all" data-i18n="in.tabAll">All runtimes</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="antigravity" data-i18n="in.tabAgy">Antigravity</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="claude" data-i18n="in.tabClaude">Claude Code</button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="project" data-i18n="in.tabProject">Bootstrap repo</button>
+            </div>
+            <pre class="install-box__pre"><code id="install-code"># Install globally from GitHub
+npm install -g github:YagizEfe-dev/agent-orchestra
+
+# Link skills &amp; slash commands to all runtimes
+agent-orchestra install --target all
+agent-orchestra doctor</code></pre>
+            <div class="install-box__foot">
+              <span class="install-box__icons"><img src="assets/icons/nodejs.svg" alt="" width="16" height="16" loading="lazy"><img src="assets/icons/npm.svg" alt="" width="16" height="16" loading="lazy">ESM · Node.js &gt;= 18 · MIT</span>
+              <button class="copy-btn" id="copy-install-btn" type="button" data-i18n="in.copy">Copy commands</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 9: FAQ (1 screen, ground-surface, calm before close) -->
+  <section class="section ground-surface" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h" data-i18n="faq.h2">Agent Orchestra questions</h2>
+      </div>
+      <div class="grid">
+        <div class="faq span-5">
+          <div class="faq__item">
+            <h3 data-i18n="faq.q1">Does Agent Orchestra call an LLM API on its own?</h3>
+            <p data-i18n="faq.a1">No. All 7 CLI validators run offline in Node.js with zero network calls. You use the skills and slash commands inside Antigravity or Claude Code.</p>
+          </div>
+          <div class="faq__item">
+            <h3 data-i18n="faq.q2">Why not spawn more agents for harder tasks?</h3>
+            <p data-i18n="faq.a2">Adding agents to coupled files creates merge conflicts and wasted tokens. Agent count scales by independent subtasks capped by conflicts, budget and model limits.</p>
+          </div>
+          <div class="faq__item">
+            <h3 data-i18n="faq.q3">How does dynamic agent scaling handle mid-flight growth?</h3>
+            <p data-i18n="faq.a3">Run /scale-agents or the scale CLI script. It recalculates concurrency when 2 or more failures or new subtasks appear and logs every change.</p>
+          </div>
+          <div class="faq__item">
+            <h3 data-i18n="faq.q4">How are Agent Orchestra scaling caps configured?</h3>
+            <p data-i18n="faq.a4">Run agent-orchestra init in any repository to create .agent-orchestra.json with default caps. Explicit CLI flags always override project defaults.</p>
+          </div>
+        </div>
+        <aside class="ui ui-spec faq-card span-6 start-7" aria-label="Toolkit specifications">
+          <div class="faq-card__icons">
+            <span class="faq-card__tile"><img src="assets/icons/nodejs.svg" alt="" width="24" height="24" loading="lazy"></span>
+            <span class="faq-card__tile"><img src="assets/icons/git.svg" alt="" width="24" height="24" loading="lazy"></span>
+            <span class="faq-card__tile"><img src="assets/icons/github.svg" alt="" width="24" height="24" loading="lazy"></span>
+            <span class="faq-card__tile"><img src="assets/icons/npm.svg" alt="" width="24" height="24" loading="lazy"></span>
+          </div>
+          <ul class="faq-card__meta">
+            <li><span>Runtime</span><b>Node.js &gt;= 18</b></li>
+            <li><span>Network calls</span><b>0 (offline)</b></li>
+            <li><span>Validation</span><b>AJV + Vitest</b></li>
+            <li><span>License</span><b>MIT</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SCREEN 10: FOOTER.CLOSING (close-word + footer-columns, 1 screen) -->
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h" data-i18n="close.h2">Install Agent Orchestra CLI</h2>
+          <p class="t-lead" data-i18n="close.p">MIT licensed on GitHub. Works with Node.js 18+, Antigravity and Claude Code.</p>
+        </div>
+        <a class="btn btn--primary" href="#install"><span data-i18n="close.cta">Install CLI</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Agent Orchestra</p>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Agent Orchestra</a>
+          <p class="footer__lede" data-i18n="ft.lede">Interconnected skill chain and offline CLI toolkit for multi-subagent engineering.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c1">Toolkit</h3>
+          <ul>
+            <li><a href="#workspace" data-i18n="ft.l_ws">Workspace</a></li>
+            <li><a href="#workflow" data-i18n="ft.l_wf">Dynamic scaling</a></li>
+            <li><a href="#rules" data-i18n="ft.l_ru">Four core rules</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c2">Architecture</h3>
+          <ul>
+            <li><a href="#skills" data-i18n="ft.l_sk">18 skills &amp; 8 commands</a></li>
+            <li><a href="#examples" data-i18n="ft.l_ex">Worked examples</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c3">Resources</h3>
+          <ul>
+            <li><a href="#install" data-i18n="ft.l_in">Install CLI</a></li>
+            <li><a href="#faq" data-i18n="ft.l_fq">Questions</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3 data-i18n="ft.c4">Repository</h3>
+          <ul>
+            <li><a href="https://github.com/YagizEfe-dev/agent-orchestra" target="_blank" rel="noopener noreferrer" data-i18n="ft.l_gh">GitHub source</a></li>
+            <li><a href="https://github.com/YagizEfe-dev/agent-orchestra/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft.l_is">Issues</a></li>
+            <li><a href="https://github.com/YagizEfe-dev/agent-orchestra/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="ft.l_li">MIT License</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Yağız Efe Yavuz · MIT License</span>
+        <div class="socials">
+          <a href="https://github.com/YagizEfe-dev/agent-orchestra" target="_blank" rel="noopener noreferrer" aria-label="Agent Orchestra on GitHub"><img data-icon="github" src="assets/icons/github.svg" alt="" width="20" height="20" loading="lazy"></a>
+        </div>
+        <span class="credits" data-i18n="ft.credits">Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script src="assets/i18n.js" defer></script>
+</body>
+</html>

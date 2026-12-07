@@ -3,3 +3,14 @@ coverage/
 .DS_Store
 *.log
 tmp/
+.taste-skill/
+docs/shots/
+docs/assets/photos/
+docs/assets/objects/
+docs/assets/scenes/
+docs/assets/icons/demo/
+docs/assets/icons/demo.html
+docs/assets/layout/img/
+docs/assets/layout/hero-*.html
+docs/assets/moments/_demo/
+docs/assets/starter.html
