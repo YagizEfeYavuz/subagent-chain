@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Renamed project, CLI binary, and documentation from `agent-orchestra` to `subagent-chain`, and published the bilingual GitHub Pages site (`docs/`).
+- Documented `npm 12+` (`allow-remote=none`) `git clone` installation fallback and Google Gemini / Antigravity attribution.
 
 ## [1.0.0] - 2026-12-07
 
