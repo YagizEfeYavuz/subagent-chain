@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Renamed project, CLI binary, and documentation from `agent-orchestra` to `subagent-chain`, and published the bilingual GitHub Pages site (`docs/`).
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
