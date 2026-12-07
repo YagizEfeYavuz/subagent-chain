@@ -207,3 +207,5 @@ npm run validate-skills
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+Built with assistance from **Google Gemini** in **Antigravity**.

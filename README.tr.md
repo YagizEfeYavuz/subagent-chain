@@ -207,3 +207,5 @@ npm run validate-skills
 ## Lisans
 
 MIT — ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+
+**Antigravity** üzerinde **Google Gemini** desteğiyle geliştirilmiştir.
