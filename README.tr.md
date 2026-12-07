@@ -3,12 +3,31 @@
 # Subagent Chain
 
 [![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
+[![Skills](https://img.shields.io/badge/Skill-18%20Ba%C4%9Fl%C4%B1-7c3aed.svg)](#skill-listesi-18-ba%C4%9Flant%C4%B1l%C4%B1-skill)
+[![Commands](https://img.shields.io/badge/Komut-8%20Slash-0f766e.svg)](#operasyonel-komutlar)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
 **Çoklu subagent (alt ajan) sistemlerini planlamak, zorluğa ve bağımsız iş sayısına göre dinamik ölçeklemek, yürütmek ve doğrulamak için birbirine bağlı skill zinciri ve çevrimdışı CLI araç takımı.**
 
+<p align="center">
+  <a href="https://yagizefeyavuz.github.io/subagent-chain/">
+    <img src="docs/share.png" alt="Subagent Chain Dokümantasyon Sitesi" width="840" />
+  </a>
+</p>
+
 Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **18 skill**, **8 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
+
+---
+
+## Canlı CLI Önizlemesi
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Subagent Chain CLI Demosu" width="840" />
+</p>
+
+---
 
 ## Neden Subagent Chain?
 
@@ -25,42 +44,25 @@ Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodl
 
 ## Akış Şeması
 
-```text
-[using-subagent-chain]
-          |
-          v
-[agent-brainstorming] ---> [task-complexity-scoring (1-5)]
-                                   |
-                   Puan 1? --EVET--+--> Tek başına yürüt -> [verification-before-completion]
-                       |
-                     HAYIR (Puan 2-5)
-                       v
-            [adaptive-agent-scaling] <======== (iş sırasında: /scale-agents)
-                       |
-      +----------------+----------------+
-      |                                 |
-[orchestration-patterns]       [task-decomposition]
-[model-routing-and-cost]                |
-[context-management]           [file-ownership-and-conflicts]
-      |                                 |
-      +----------------+----------------+
-                       v
-             [writing-agent-briefs]
-                       |
-         +-------------+-------------+
-         |                           |
-[dispatching-parallel-agents]  [subagent-driven-development]
-         |                           |
-         +-------------+-------------+
-                       v
-              [handoff-protocols]
-                  /         \
-            Hata mı?        Başarılı
-              /                 \
-     [failure-recovery]    [result-merging]
-     [debugging-agent-systems]    |
-                                  v
-                    [verification-before-completion]
+```mermaid
+flowchart TD
+    A["using-subagent-chain"] --> B["agent-brainstorming"]
+    B --> C["task-complexity-scoring (1-5)"]
+    C -->|"Puan 1"| D["Tek başına yürüt -> verification-before-completion"]
+    C -->|"Puan 2-5"| E["adaptive-agent-scaling"]
+    S["/scale-agents (iş sırasında)"] -.-> E
+    E --> F["orchestration-patterns / model-routing-and-cost / context-management"]
+    E --> G["task-decomposition -> file-ownership-and-conflicts"]
+    F --> H["writing-agent-briefs"]
+    G --> H
+    H --> I["dispatching-parallel-agents"]
+    H --> J["subagent-driven-development"]
+    I --> K["handoff-protocols"]
+    J --> K
+    K -->|"Hata mı?"| L["failure-recovery + debugging-agent-systems"]
+    L -.-> E
+    K -->|"Başarılı"| M["result-merging"]
+    M --> N["verification-before-completion"]
 ```
 
 ---

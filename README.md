@@ -3,12 +3,31 @@
 # Subagent Chain
 
 [![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
+[![Skills](https://img.shields.io/badge/Skills-18%20Linked-7c3aed.svg)](#skill-directory-18-interconnected-skills)
+[![Commands](https://img.shields.io/badge/Commands-8%20Slash-0f766e.svg)](#operational-commands)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
 **An interconnected skill chain and offline CLI toolkit for planning, dynamically scaling, executing, and verifying multi-subagent systems.**
 
+<p align="center">
+  <a href="https://yagizefeyavuz.github.io/subagent-chain/">
+    <img src="docs/share.png" alt="Subagent Chain Documentation Site" width="840" />
+  </a>
+</p>
+
 Inspired by modular agent skill systems, `subagent-chain` gives AI coding and research agents a disciplined, composable playbook: **18 single-purpose skills** that link directly to the next step, **8 operational commands**, **5 role brief templates**, and **7 zero-network Node.js CLI validators**.
+
+---
+
+## Live CLI Preview
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Subagent Chain CLI Demo" width="840" />
+</p>
+
+---
 
 ## Why Subagent Chain?
 
@@ -25,42 +44,25 @@ Multi-agent workflows usually fail in predictable ways: spawning too many confli
 
 ## Workflow Diagram
 
-```text
-[using-subagent-chain]
-          |
-          v
-[agent-brainstorming] ---> [task-complexity-scoring (1-5)]
-                                   |
-                   Score 1? --YES--+--> Solo execution -> [verification-before-completion]
-                       |
-                      NO (Score 2-5)
-                       v
-            [adaptive-agent-scaling] <======== (/scale-agents mid-flight)
-                       |
-      +----------------+----------------+
-      |                                 |
-[orchestration-patterns]       [task-decomposition]
-[model-routing-and-cost]                |
-[context-management]           [file-ownership-and-conflicts]
-      |                                 |
-      +----------------+----------------+
-                       v
-             [writing-agent-briefs]
-                       |
-         +-------------+-------------+
-         |                           |
-[dispatching-parallel-agents]  [subagent-driven-development]
-         |                           |
-         +-------------+-------------+
-                       v
-              [handoff-protocols]
-                  /         \
-            Failed?         Passed
-              /                 \
-     [failure-recovery]    [result-merging]
-     [debugging-agent-systems]    |
-                                  v
-                    [verification-before-completion]
+```mermaid
+flowchart TD
+    A["using-subagent-chain"] --> B["agent-brainstorming"]
+    B --> C["task-complexity-scoring (1-5)"]
+    C -->|"Score 1"| D["Solo execution -> verification-before-completion"]
+    C -->|"Score 2-5"| E["adaptive-agent-scaling"]
+    S["/scale-agents (mid-flight)"] -.-> E
+    E --> F["orchestration-patterns / model-routing-and-cost / context-management"]
+    E --> G["task-decomposition -> file-ownership-and-conflicts"]
+    F --> H["writing-agent-briefs"]
+    G --> H
+    H --> I["dispatching-parallel-agents"]
+    H --> J["subagent-driven-development"]
+    I --> K["handoff-protocols"]
+    J --> K
+    K -->|"Failed"| L["failure-recovery + debugging-agent-systems"]
+    L -.-> E
+    K -->|"Passed"| M["result-merging"]
+    M --> N["verification-before-completion"]
 ```
 
 ---

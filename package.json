@@ -29,14 +29,18 @@
     "node": ">=18.0.0"
   },
   "keywords": [
+    "antigravity",
+    "google-gemini",
+    "gemini-cli",
+    "claude-code",
     "ai-agents",
     "subagents",
     "multi-agent",
+    "agent-skills",
     "orchestration",
     "skills",
-    "claude-code",
-    "agent-skills",
-    "workflow"
+    "workflow",
+    "cli"
   ],
   "homepage": "https://github.com/YagizEfeYavuz/subagent-chain#readme",
   "bugs": {
