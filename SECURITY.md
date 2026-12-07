@@ -8,7 +8,7 @@
 
 ## Security Design Principles
 
-`agent-orchestra` is designed to run completely offline with zero network calls and zero secret handling:
+`subagent-chain` is designed to run completely offline with zero network calls and zero secret handling:
 
 - Bundled CLI scripts in `scripts/` operate only on local files explicitly passed by the caller.
 - Scripts must never read `.env` files, environment credentials, or make outbound HTTP requests.

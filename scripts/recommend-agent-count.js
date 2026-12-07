@@ -166,7 +166,7 @@ function loadProjectConfig(configPath, cwd = process.cwd()) {
     }
   }
 
-  const defaultPath = path.join(cwd, '.agent-orchestra.json');
+  const defaultPath = path.join(cwd, '.subagent-chain.json');
   if (fs.existsSync(defaultPath)) {
     try {
       return JSON.parse(fs.readFileSync(defaultPath, 'utf8'));
@@ -232,8 +232,8 @@ function printUsage() {
 
 Flags:
   --file <path.json>        Load scaling parameters from a JSON file
-  --config <path.json>      Load default caps from a project config (auto-loads .agent-orchestra.json)
-  --no-config               Ignore .agent-orchestra.json in the current directory
+  --config <path.json>      Load default caps from a project config (auto-loads .subagent-chain.json)
+  --no-config               Ignore .subagent-chain.json in the current directory
   --score <1-5>             Complexity score (required)
   --subtasks <N>            Count of independent subtasks (required)
   --max-agents <N>          Hard cap on concurrent agents

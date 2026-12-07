@@ -106,8 +106,8 @@ Never.
 
   it('rejects hardcoded vendor model names and unreachable orphan skills', () => {
     const dir = createTempSkillsDir({
-      'using-agent-orchestra': `---
-name: using-agent-orchestra
+      'using-subagent-chain': `---
+name: using-subagent-chain
 description: Use when starting orchestration tasks.
 ---
 # Entry
@@ -120,7 +120,7 @@ Never.
 ## Common mistakes
 - Hardcoding models.
 ## Next skill
-- [using-agent-orchestra](../using-agent-orchestra/SKILL.md)
+- [using-subagent-chain](../using-subagent-chain/SKILL.md)
 `,
       'orphan-skill': `---
 name: orphan-skill
@@ -136,13 +136,13 @@ Never.
 ## Common mistakes
 - None.
 ## Next skill
-- [using-agent-orchestra](../using-agent-orchestra/SKILL.md)
+- [using-subagent-chain](../using-subagent-chain/SKILL.md)
 `
     });
     const report = validateSkillsDirectory(dir);
     expect(report.valid).toBe(false);
     expect(report.unreachableSkills).toEqual(['orphan-skill']);
-    const entry = report.results.find((r) => r.skill === 'using-agent-orchestra');
+    const entry = report.results.find((r) => r.skill === 'using-subagent-chain');
     expect(entry.errors.some((e) => e.includes('Hardcoded vendor model name'))).toBe(true);
   });
 });

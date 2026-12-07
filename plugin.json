@@ -1,9 +1,9 @@
 {
-  "name": "agent-orchestra",
+  "name": "subagent-chain",
   "author": "YagizEfeYavuz",
-  "homepage": "https://github.com/YagizEfeYavuz/agent-orchestra",
+  "homepage": "https://github.com/YagizEfeYavuz/subagent-chain",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YagizEfeYavuz/agent-orchestra.git"
+    "url": "https://github.com/YagizEfeYavuz/subagent-chain.git"
   }
 }

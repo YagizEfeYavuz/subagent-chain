@@ -1,20 +1,20 @@
 > **Language:** **English** | [Türkçe](README.tr.md)
 
-# Agent Orchestra
+# Subagent Chain
 
-[![CI](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml)
+[![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
 **An interconnected skill chain and offline CLI toolkit for planning, dynamically scaling, executing, and verifying multi-subagent systems.**
 
-Inspired by modular agent skill systems, `agent-orchestra` gives AI coding and research agents a disciplined, composable playbook: **18 single-purpose skills** that link directly to the next step, **8 operational commands**, **5 role brief templates**, and **7 zero-network Node.js CLI validators**.
+Inspired by modular agent skill systems, `subagent-chain` gives AI coding and research agents a disciplined, composable playbook: **18 single-purpose skills** that link directly to the next step, **8 operational commands**, **5 role brief templates**, and **7 zero-network Node.js CLI validators**.
 
-## Why Agent Orchestra?
+## Why Subagent Chain?
 
 Multi-agent workflows usually fail in predictable ways: spawning too many conflicting agents on coupled tasks, writing vague briefs, skipping code review, retrying broken prompts endlessly, or trusting an agent's "done" message without proof.
 
-`agent-orchestra` enforces four core rules:
+`subagent-chain` enforces four core rules:
 
 1. **Scale by independence, not difficulty.** Agent count follows `min(independent_subtasks, budget_cap, conflict_cap, model_limit)` — splitting overflow into sequential waves instead of exceeding caps.
 2. **Dynamic mid-flight scaling.** When work proves harder (`2+` failures or newly discovered subtasks) or easier, `/scale-agents` recalculates concurrency and logs every change with rationale.
@@ -26,7 +26,7 @@ Multi-agent workflows usually fail in predictable ways: spawning too many confli
 ## Workflow Diagram
 
 ```text
-[using-agent-orchestra]
+[using-subagent-chain]
           |
           v
 [agent-brainstorming] ---> [task-complexity-scoring (1-5)]
@@ -73,8 +73,8 @@ Multi-agent workflows usually fail in predictable ways: spawning too many confli
 ### Clone & Install CLI Dependencies
 
 ```bash
-git clone https://github.com/YagizEfeYavuz/agent-orchestra.git
-cd agent-orchestra
+git clone https://github.com/YagizEfeYavuz/subagent-chain.git
+cd subagent-chain
 npm install
 npm test
 npm run validate-skills
@@ -86,32 +86,32 @@ Install globally on any computer from GitHub (or npm once published) and link in
 
 ```bash
 # Option A: Install directly from GitHub (works across all npm versions, including npm 12+ with allow-git=none)
-npm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz
+npm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz
 # Or with git shorthand (requires --allow-git=all on npm 12+):
-# npm install -g --allow-git=all github:YagizEfeYavuz/agent-orchestra
-agent-orchestra install --target all
-agent-orchestra doctor
+# npm install -g --allow-git=all github:YagizEfeYavuz/subagent-chain
+subagent-chain install --target all
+subagent-chain doctor
 
 # Option B: From a local clone
-node bin/agent-orchestra.js install --target antigravity   # Antigravity plugin (~/.gemini/config/plugins/agent-orchestra)
-node bin/agent-orchestra.js install --target claude        # Claude Code (~/.claude/commands & ~/.claude/skills)
-node bin/agent-orchestra.js install --target agents        # Cross-runtime (~/.agents/skills)
+node bin/subagent-chain.js install --target antigravity   # Antigravity plugin (~/.gemini/config/plugins/subagent-chain)
+node bin/subagent-chain.js install --target claude        # Claude Code (~/.claude/commands & ~/.claude/skills)
+node bin/subagent-chain.js install --target agents        # Cross-runtime (~/.agents/skills)
 ```
 
 ### Bootstrapping Any Project Repository
 
-Create `AGENTS.md` and a customizable `.agent-orchestra.json` scaling-caps config inside any repository:
+Create `AGENTS.md` and a customizable `.subagent-chain.json` scaling-caps config inside any repository:
 
 ```bash
-agent-orchestra init /path/to/your-project
+subagent-chain init /path/to/your-project
 ```
 
-`recommend-agent-count.js` (`agent-orchestra scale`) automatically reads `.agent-orchestra.json` in the current directory for default caps (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`), while explicit CLI flags always override project defaults.
+`recommend-agent-count.js` (`subagent-chain scale`) automatically reads `.subagent-chain.json` in the current directory for default caps (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`), while explicit CLI flags always override project defaults.
 
 Other useful CLI helpers:
-- `agent-orchestra list` — Print all 18 skills and 8 slash commands
-- `agent-orchestra doctor` — Verify Node.js version, skill graph integrity, and local runtime installs
-- `agent-orchestra uninstall --target all` — Cleanly remove installed plugin/commands/skills
+- `subagent-chain list` — Print all 18 skills and 8 slash commands
+- `subagent-chain doctor` — Verify Node.js version, skill graph integrity, and local runtime installs
+- `subagent-chain uninstall --target all` — Cleanly remove installed plugin/commands/skills
 
 ---
 
@@ -150,7 +150,7 @@ Other useful CLI helpers:
 
 | # | Skill | Purpose |
 |---|---|---|
-| 1 | [using-agent-orchestra](skills/using-agent-orchestra/SKILL.md) | Single-page skill map and routing decision tree |
+| 1 | [using-subagent-chain](skills/using-subagent-chain/SKILL.md) | Single-page skill map and routing decision tree |
 | 2 | [agent-brainstorming](skills/agent-brainstorming/SKILL.md) | Clarify ambiguous goals and freeze a written spec before dispatch |
 | 3 | [task-complexity-scoring](skills/task-complexity-scoring/SKILL.md) | Score tasks 1-5 across 6 normalized dimensions (0-3 each) |
 | 4 | [adaptive-agent-scaling](skills/adaptive-agent-scaling/SKILL.md) | Size agent count by independent subtasks, caps, waves, and mid-flight triggers |

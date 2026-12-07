@@ -1,14 +1,14 @@
 {
-  "name": "agent-orchestra",
+  "name": "subagent-chain",
   "version": "1.0.0",
   "description": "An interconnected skill chain and CLI toolkit for orchestrating, scaling, and verifying multi-subagent systems.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "agent-orchestra": "./bin/agent-orchestra.js"
+    "subagent-chain": "./bin/subagent-chain.js"
   },
   "files": [
-    ".agent-orchestra.json",
+    ".subagent-chain.json",
     "bin/",
     "commands/",
     "examples/",
@@ -38,13 +38,13 @@
     "agent-skills",
     "workflow"
   ],
-  "homepage": "https://github.com/YagizEfeYavuz/agent-orchestra#readme",
+  "homepage": "https://github.com/YagizEfeYavuz/subagent-chain#readme",
   "bugs": {
-    "url": "https://github.com/YagizEfeYavuz/agent-orchestra/issues"
+    "url": "https://github.com/YagizEfeYavuz/subagent-chain/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/YagizEfeYavuz/agent-orchestra.git"
+    "url": "https://github.com/YagizEfeYavuz/subagent-chain.git"
   },
   "scripts": {
     "test": "vitest run",
@@ -55,8 +55,8 @@
     "estimate": "node scripts/estimate-complexity.js",
     "scale": "node scripts/recommend-agent-count.js",
     "validate-skills": "node scripts/validate-skills.js",
-    "doctor": "node bin/agent-orchestra.js doctor",
-    "list": "node bin/agent-orchestra.js list"
+    "doctor": "node bin/subagent-chain.js doctor",
+    "list": "node bin/subagent-chain.js list"
   },
   "dependencies": {
     "ajv": "^8.17.1"

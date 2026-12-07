@@ -53,4 +53,4 @@ description: Use when about to claim any task, subagent handoff, merge, fix, or 
 
 - If any verification check fails: [failure-recovery](../failure-recovery/SKILL.md)
 - If repeated verification failures indicate systemic orchestration bugs: [debugging-agent-systems](../debugging-agent-systems/SKILL.md)
-- Once all fresh checks pass, report verified completion to the user (end of chain). To start a new task, return to [using-agent-orchestra](../using-agent-orchestra/SKILL.md).
+- Once all fresh checks pass, report verified completion to the user (end of chain). To start a new task, return to [using-subagent-chain](../using-subagent-chain/SKILL.md).

@@ -15,7 +15,7 @@
       "hero.lead": "18 linked skills, 8 slash commands and 7 offline validators that score tasks, enforce file ownership and require fresh test proof.",
       "hero.cta1": "Install CLI",
       "hero.cta2": "See GitHub repo",
-      "hero.winBar": "agent-orchestra · Wave 1",
+      "hero.winBar": "subagent-chain · Wave 1",
       "hero.winMeta": "0 conflicts · exit 0",
       "hero.sideTitle": "Active waves",
       "hero.w1": "Wave 1 · 3 coders",
@@ -30,7 +30,7 @@
       "hero.act1": "Dispatch Wave 1",
       "hero.act2": "Inspect plan",
 
-      "ws.h2": "Agent Orchestra wave runner",
+      "ws.h2": "Subagent Chain wave runner",
       "ws.p": "Every task runs through complexity scoring, dynamic agent scaling and exclusive write ownership before a worker edits code.",
       "ws.link": "Inspect the 4 rules",
 
@@ -41,7 +41,7 @@
       "wf.c3": "offline Node.js CLI validators",
       "wf.c4": "role templates for subagent briefs",
 
-      "rules.h2": "Four Agent Orchestra rules.",
+      "rules.h2": "Four Subagent Chain rules.",
       "rules.h2m": "Offline CLI verification.",
       "rules.r1h": "7 offline CLI validators",
       "rules.r1p": "Node.js scripts validate briefs, ownership plans, logs and skill links with zero network calls.",
@@ -49,7 +49,7 @@
       "rules.r2p": "Score 4 and 5 changes pass Stage 1 spec compliance before Stage 2 code quality review.",
       "rules.r3h": "5 pre-flight dispatch gates",
       "rules.r3p": "Subagents start only after specs freeze, caps compute and write ownership clears every file.",
-      "rules.r4h": "Agent Orchestra runtime setup",
+      "rules.r4h": "Subagent Chain runtime setup",
       "rules.r4p": "One install command wires skills and slash commands into Antigravity, Claude Code and local repos.",
 
       "sk.h2": "18 skills and 8 slash commands",
@@ -80,14 +80,14 @@
       "ex.e4v": "3 -> 8 agents",
       "ex.link": "Browse examples on GitHub",
 
-      "in.h2": "Install the Agent Orchestra CLI",
+      "in.h2": "Install the Subagent Chain CLI",
       "in.p": "Requires Node.js 18 or newer and your own AI coding runtime. Runs completely offline with zero telemetry or API keys.",
-      "in.h1n": "agent-orchestra list",
+      "in.h1n": "subagent-chain list",
       "in.h1d": "Print all 18 skills and 8 slash commands",
-      "in.h2n": "agent-orchestra doctor",
+      "in.h2n": "subagent-chain doctor",
       "in.h2d": "Check Node version, skill graph and installs",
-      "in.h3n": "agent-orchestra init",
-      "in.h3d": "Create AGENTS.md and .agent-orchestra.json",
+      "in.h3n": "subagent-chain init",
+      "in.h3d": "Create AGENTS.md and .subagent-chain.json",
       "in.tabAll": "All runtimes",
       "in.tabAgy": "Antigravity",
       "in.tabClaude": "Claude Code",
@@ -95,19 +95,19 @@
       "in.copy": "Copy commands",
       "in.copied": "Copied",
 
-      "faq.h2": "Agent Orchestra questions",
-      "faq.q1": "Does Agent Orchestra call an LLM API on its own?",
+      "faq.h2": "Subagent Chain questions",
+      "faq.q1": "Does Subagent Chain call an LLM API on its own?",
       "faq.a1": "No. All 7 CLI validators run offline in Node.js with zero network calls. You use the skills and slash commands inside Antigravity or Claude Code.",
       "faq.q2": "Why not spawn more agents for harder tasks?",
       "faq.a2": "Adding agents to coupled files creates merge conflicts and wasted tokens. Agent count scales by independent subtasks capped by conflicts, budget and model limits.",
       "faq.q3": "How does dynamic agent scaling handle mid-flight growth?",
       "faq.a3": "Run /scale-agents or the scale CLI script. It recalculates concurrency when 2 or more failures or new subtasks appear and logs every change.",
-      "faq.q4": "How are Agent Orchestra scaling caps configured?",
-      "faq.a4": "Run agent-orchestra init in any repository to create .agent-orchestra.json with default caps. Explicit CLI flags always override project defaults.",
+      "faq.q4": "How are Subagent Chain scaling caps configured?",
+      "faq.a4": "Run subagent-chain init in any repository to create .subagent-chain.json with default caps. Explicit CLI flags always override project defaults.",
       "faq.q5": "What counts as verification proof before completion?",
       "faq.a5": "Fresh command output from the current session: exit code 0, passing test counts or a verified diff. A subagent message saying done is rejected without evidence.",
 
-      "close.h2": "Install Agent Orchestra CLI",
+      "close.h2": "Install Subagent Chain CLI",
       "close.p": "MIT licensed on GitHub. Works with Node.js 18+, Antigravity and Claude Code.",
       "close.cta": "Install CLI",
       "ft.lede": "Interconnected skill chain and offline CLI toolkit for multi-subagent engineering.",
@@ -142,7 +142,7 @@
       "hero.lead": "Görevleri puanlayan, dosya sahipliğini koruyan ve taze test kanıtı isteyen 18 bağlı skill, 8 komut ve 7 çevrimdışı doğrulayıcı.",
       "hero.cta1": "CLI'yi Kur",
       "hero.cta2": "GitHub reposunu gör",
-      "hero.winBar": "agent-orchestra · Dalga 1",
+      "hero.winBar": "subagent-chain · Dalga 1",
       "hero.winMeta": "0 çakışma · çıkış 0",
       "hero.sideTitle": "Aktif dalgalar",
       "hero.w1": "Dalga 1 · 3 kodlayıcı",
@@ -157,7 +157,7 @@
       "hero.act1": "Dalga 1'i Başlat",
       "hero.act2": "Planı incele",
 
-      "ws.h2": "Agent Orchestra dalga yürütücüsü",
+      "ws.h2": "Subagent Chain dalga yürütücüsü",
       "ws.p": "Her görev, tek bir alt ajan koda dokunmadan önce karmaşıklık puanlaması, dinamik ölçekleme ve dosya sahipliği kontrolünden geçer.",
       "ws.link": "4 temel kuralı incele",
 
@@ -168,7 +168,7 @@
       "wf.c3": "çevrimdışı Node.js CLI doğrulayıcı",
       "wf.c4": "alt ajan brief rol şablonu",
 
-      "rules.h2": "Dört Agent Orchestra kuralı.",
+      "rules.h2": "Dört Subagent Chain kuralı.",
       "rules.h2m": "Çevrimdışı CLI doğrulaması.",
       "rules.r1h": "7 çevrimdışı CLI doğrulayıcı",
       "rules.r1p": "Node.js betikleri brief, dosya sahipliği, log ve skill zincirini ağ çağrısı yapmadan denetler.",
@@ -176,7 +176,7 @@
       "rules.r2p": "Puan 4 ve 5 değişiklikler önce Aşama 1 spec uyumundan, sonra Aşama 2 kalite incelemesinden geçer.",
       "rules.r3h": "5 dağıtım öncesi kapı kontrolü",
       "rules.r3p": "Alt ajanlar ancak spec sabitlenip tavanlar hesaplandıktan ve dosya çakışmaları sıfırlandıktan sonra başlar.",
-      "rules.r4h": "Agent Orchestra ortam kurulumu",
+      "rules.r4h": "Subagent Chain ortam kurulumu",
       "rules.r4p": "Tek kurulum komutu skill ve slash komutlarını Antigravity, Claude Code ve yerel repolara ekler.",
 
       "sk.h2": "18 skill ve 8 slash komutu",
@@ -207,14 +207,14 @@
       "ex.e4v": "3 -> 8 ajan",
       "ex.link": "GitHub'da örnekleri incele",
 
-      "in.h2": "Agent Orchestra CLI kurulumu",
+      "in.h2": "Subagent Chain CLI kurulumu",
       "in.p": "Node.js 18+ ve kendi yapay zekâ kodlama ortamını gerektirir. Telemetri veya API anahtarı olmadan tamamen çevrimdışı çalışır.",
-      "in.h1n": "agent-orchestra list",
+      "in.h1n": "subagent-chain list",
       "in.h1d": "18 skill ve 8 slash komutunu listeler",
-      "in.h2n": "agent-orchestra doctor",
+      "in.h2n": "subagent-chain doctor",
       "in.h2d": "Node sürümü, skill grafiği ve kurulumları denetler",
-      "in.h3n": "agent-orchestra init",
-      "in.h3d": "AGENTS.md ve .agent-orchestra.json oluşturur",
+      "in.h3n": "subagent-chain init",
+      "in.h3d": "AGENTS.md ve .subagent-chain.json oluşturur",
       "in.tabAll": "Tüm ortamlar",
       "in.tabAgy": "Antigravity",
       "in.tabClaude": "Claude Code",
@@ -222,15 +222,15 @@
       "in.copy": "Komutları kopyala",
       "in.copied": "Kopyalandı",
 
-      "faq.h2": "Agent Orchestra hakkında sorular",
-      "faq.q1": "Agent Orchestra kendi başına LLM API çağrısı yapar mı?",
+      "faq.h2": "Subagent Chain hakkında sorular",
+      "faq.q1": "Subagent Chain kendi başına LLM API çağrısı yapar mı?",
       "faq.a1": "Hayır. 7 CLI doğrulayıcının tamamı Node.js üzerinde sıfır ağ çağrısıyla çevrimdışı çalışır. Skill ve komutları Antigravity veya Claude Code içinde kullanırsın.",
       "faq.q2": "Zor görevlerde neden daha fazla ajan açmıyoruz?",
       "faq.a2": "Birbirine bağlı dosyalara fazladan ajan vermek birleştirme çakışması ve token israfı üretir. Ajan sayısı çakışma, bütçe ve model limitiyle sınırlı bağımsız alt görev sayısına göre belirlenir.",
       "faq.q3": "Dinamik ajan ölçekleme iş sırasında büyümeyi nasıl yönetir?",
       "faq.a3": "/scale-agents komutunu veya scale CLI betiğini çalıştır. 2 veya daha fazla hata ya da yeni alt görev çıktığında eşzamanlılığı yeniden hesaplayıp gerekçesiyle loglar.",
-      "faq.q4": "Agent Orchestra ölçekleme tavanları nasıl ayarlanır?",
-      "faq.a4": "Herhangi bir repoda agent-orchestra init çalıştırarak varsayılan tavanları tutan .agent-orchestra.json dosyasını oluşturabilirsin. Açık CLI bayrakları her zaman proje varsayılanlarını ezer.",
+      "faq.q4": "Subagent Chain ölçekleme tavanları nasıl ayarlanır?",
+      "faq.a4": "Herhangi bir repoda subagent-chain init çalıştırarak varsayılan tavanları tutan .subagent-chain.json dosyasını oluşturabilirsin. Açık CLI bayrakları her zaman proje varsayılanlarını ezer.",
       "faq.q5": "Tamamlamadan önce hangi doğrulama kanıtları geçerlidir?",
       "faq.a5": "Mevcut oturumdaki güncel komut çıktısı: çıkış kodu 0, geçen test sayıları veya doğrulanmış diff. Kanıtsız şekilde bitti diyen bir alt ajan çıktısı kabul edilmez.",
 
@@ -280,10 +280,10 @@
   };
 
   const installSnippets = {
-    all: `# Option 1: Global install (add --allow-remote=all on npm 12+)\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target all && agent-orchestra doctor\n\n# Option 2: Universal fallback via git clone (works on all npm versions)\ngit clone https://github.com/YagizEfeYavuz/agent-orchestra.git && cd agent-orchestra && npm install && node bin/agent-orchestra.js install --target all`,
-    antigravity: `# Global install (add --allow-remote=all on npm 12+) & link Antigravity\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target antigravity && agent-orchestra doctor\n\n# Fallback via git clone:\ngit clone https://github.com/YagizEfeYavuz/agent-orchestra.git && cd agent-orchestra && npm install && node bin/agent-orchestra.js install --target antigravity`,
-    claude: `# Global install (add --allow-remote=all on npm 12+) & link Claude Code\nnpm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz\nagent-orchestra install --target claude && agent-orchestra list\n\n# Fallback via git clone:\ngit clone https://github.com/YagizEfeYavuz/agent-orchestra.git && cd agent-orchestra && npm install && node bin/agent-orchestra.js install --target claude`,
-    project: `# Bootstrap AGENTS.md & .agent-orchestra.json in your repo\nagent-orchestra init /path/to/your-project\n\n# Score & check conflicts offline\nnpm run estimate -- examples/01-parallel-research/complexity-input.json\nnpm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json`
+    all: `# Option 1: Global install (add --allow-remote=all on npm 12+)\nnpm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz\nsubagent-chain install --target all && subagent-chain doctor\n\n# Option 2: Universal fallback via git clone (works on all npm versions)\ngit clone https://github.com/YagizEfeYavuz/subagent-chain.git && cd subagent-chain && npm install && node bin/subagent-chain.js install --target all`,
+    antigravity: `# Global install (add --allow-remote=all on npm 12+) & link Antigravity\nnpm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz\nsubagent-chain install --target antigravity && subagent-chain doctor\n\n# Fallback via git clone:\ngit clone https://github.com/YagizEfeYavuz/subagent-chain.git && cd subagent-chain && npm install && node bin/subagent-chain.js install --target antigravity`,
+    claude: `# Global install (add --allow-remote=all on npm 12+) & link Claude Code\nnpm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz\nsubagent-chain install --target claude && subagent-chain list\n\n# Fallback via git clone:\ngit clone https://github.com/YagizEfeYavuz/subagent-chain.git && cd subagent-chain && npm install && node bin/subagent-chain.js install --target claude`,
+    project: `# Bootstrap AGENTS.md & .subagent-chain.json in your repo\nsubagent-chain init /path/to/your-project\n\n# Score & check conflicts offline\nnpm run estimate -- examples/01-parallel-research/complexity-input.json\nnpm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json`
   };
 
   const initInteractive = () => {

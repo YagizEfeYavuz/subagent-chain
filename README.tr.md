@@ -1,20 +1,20 @@
 > **Dil:** [English](README.md) | **Türkçe**
 
-# Agent Orchestra
+# Subagent Chain
 
-[![CI](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml)
+[![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
 **Çoklu subagent (alt ajan) sistemlerini planlamak, zorluğa ve bağımsız iş sayısına göre dinamik ölçeklemek, yürütmek ve doğrulamak için birbirine bağlı skill zinciri ve çevrimdışı CLI araç takımı.**
 
-Modüler ajan skill sistemlerinden ilham alan `agent-orchestra`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **18 skill**, **8 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
+Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **18 skill**, **8 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
 
-## Neden Agent Orchestra?
+## Neden Subagent Chain?
 
 Çoklu ajan iş akışları genelde öngörülebilir hatalarla bozulur: birbirine bağlı görevlere gereğinden fazla ve çakışan ajan başlatmak, belirsiz brief yazmak, kod incelemesini atlamak, bozuk prompt'u sonsuz döngüde yeniden denemek veya bir ajanın "bitti" demesine kanıtsız güvenmek.
 
-`agent-orchestra` dört temel kuralı zorunlu kılar:
+`subagent-chain` dört temel kuralı zorunlu kılar:
 
 1. **Zorluğa değil, bağımsız alt görev sayısına göre ölçekle.** Ajan sayısı `min(bağımsız_alt_görevler, bütçe_tavanı, çakışma_tavanı, model_limiti)` formülüyle belirlenir; tavan aşılırsa iş sıralı dalgalara (waves) bölünür.
 2. **İş sırasında canlı ölçekleme.** Görev beklenenden zor çıkarsa (`2+` hata veya yeni keşfedilen alt görevler) ya da kolaylaşırsa `/scale-agents` sayıyı yeniden hesaplar ve her değişikliği gerekçesiyle loglar.
@@ -26,7 +26,7 @@ Modüler ajan skill sistemlerinden ilham alan `agent-orchestra`, yapay zekâ kod
 ## Akış Şeması
 
 ```text
-[using-agent-orchestra]
+[using-subagent-chain]
           |
           v
 [agent-brainstorming] ---> [task-complexity-scoring (1-5)]
@@ -73,8 +73,8 @@ Modüler ajan skill sistemlerinden ilham alan `agent-orchestra`, yapay zekâ kod
 ### Klonlama ve CLI Bağımlılıklarının Kurulumu
 
 ```bash
-git clone https://github.com/YagizEfeYavuz/agent-orchestra.git
-cd agent-orchestra
+git clone https://github.com/YagizEfeYavuz/subagent-chain.git
+cd subagent-chain
 npm install
 npm test
 npm run validate-skills
@@ -86,32 +86,32 @@ Herhangi bir bilgisayardan doğrudan GitHub üzerinden kurup AI araçlarına ba�
 
 ```bash
 # Seçenek A: Doğrudan GitHub üzerinden (allow-git=none kullanan npm 12+ dahil tüm sürümlerde çalışır)
-npm install -g https://github.com/YagizEfeYavuz/agent-orchestra/archive/refs/heads/main.tar.gz
+npm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz
 # Veya git kısayolu ile (npm 12+ üzerinde --allow-git=all gerekir):
-# npm install -g --allow-git=all github:YagizEfeYavuz/agent-orchestra
-agent-orchestra install --target all
-agent-orchestra doctor
+# npm install -g --allow-git=all github:YagizEfeYavuz/subagent-chain
+subagent-chain install --target all
+subagent-chain doctor
 
 # Seçenek B: Yerel klon üzerinden
-node bin/agent-orchestra.js install --target antigravity   # Antigravity eklentisi (~/.gemini/config/plugins/agent-orchestra)
-node bin/agent-orchestra.js install --target claude        # Claude Code (~/.claude/commands ve ~/.claude/skills)
-node bin/agent-orchestra.js install --target agents        # Genel ajanlar (~/.agents/skills)
+node bin/subagent-chain.js install --target antigravity   # Antigravity eklentisi (~/.gemini/config/plugins/subagent-chain)
+node bin/subagent-chain.js install --target claude        # Claude Code (~/.claude/commands ve ~/.claude/skills)
+node bin/subagent-chain.js install --target agents        # Genel ajanlar (~/.agents/skills)
 ```
 
 ### Herhangi Bir Projeyi Başlatma (`init`)
 
-Bir proje köküne `AGENTS.md` ve özelleştirilebilir `.agent-orchestra.json` tavan yapılandırmasını otomatik ekleyin:
+Bir proje köküne `AGENTS.md` ve özelleştirilebilir `.subagent-chain.json` tavan yapılandırmasını otomatik ekleyin:
 
 ```bash
-agent-orchestra init /proje/yolu
+subagent-chain init /proje/yolu
 ```
 
-`recommend-agent-count.js` (`agent-orchestra scale`) geçerli dizindeki `.agent-orchestra.json` dosyasını (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`) otomatik okur; komut satırı bayrakları her zaman proje varsayılanlarını ezer.
+`recommend-agent-count.js` (`subagent-chain scale`) geçerli dizindeki `.subagent-chain.json` dosyasını (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`) otomatik okur; komut satırı bayrakları her zaman proje varsayılanlarını ezer.
 
 Diğer yararlı CLI komutları:
-- `agent-orchestra list` — 18 skill ve 8 slash komutunu listeler
-- `agent-orchestra doctor` — Node.js sürümü, skill grafiği ve yerel AI kurulumlarını denetler
-- `agent-orchestra uninstall --target all` — Kurulu eklenti/komut/skill dosyalarını temizler
+- `subagent-chain list` — 18 skill ve 8 slash komutunu listeler
+- `subagent-chain doctor` — Node.js sürümü, skill grafiği ve yerel AI kurulumlarını denetler
+- `subagent-chain uninstall --target all` — Kurulu eklenti/komut/skill dosyalarını temizler
 
 ---
 
@@ -150,7 +150,7 @@ Diğer yararlı CLI komutları:
 
 | # | Skill | Görevi |
 |---|---|---|
-| 1 | [using-agent-orchestra](skills/using-agent-orchestra/SKILL.md) | Tek sayfalık skill haritası ve yönlendirme karar ağacı |
+| 1 | [using-subagent-chain](skills/using-subagent-chain/SKILL.md) | Tek sayfalık skill haritası ve yönlendirme karar ağacı |
 | 2 | [agent-brainstorming](skills/agent-brainstorming/SKILL.md) | Dağıtımdan önce belirsiz hedefleri netleştirir ve yazılı spec çıkarır |
 | 3 | [task-complexity-scoring](skills/task-complexity-scoring/SKILL.md) | Görevi 6 boyutta (her biri 0-3) puanlayıp 1-5 arasına normalize eder |
 | 4 | [adaptive-agent-scaling](skills/adaptive-agent-scaling/SKILL.md) | Ajan sayısını bağımsız alt görevlere, tavanlara ve canlı sinyallere göre ayarlar |

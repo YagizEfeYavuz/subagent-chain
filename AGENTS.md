@@ -1,10 +1,10 @@
-# Agent Orchestra — Bootstrap Instructions
+# Subagent Chain — Bootstrap Instructions
 
-Before planning, delegating, or executing any non-trivial task in this repository or in any project where `agent-orchestra` is installed, you MUST consult the skill chain.
+Before planning, delegating, or executing any non-trivial task in this repository or in any project where `subagent-chain` is installed, you MUST consult the skill chain.
 
 ## Mandatory Entry Point
 
-1. Read `skills/using-agent-orchestra/SKILL.md` first.
+1. Read `skills/using-subagent-chain/SKILL.md` first.
 2. Follow the decision tree to select the exact starting skill:
    - Unclear goal or missing spec → `skills/agent-brainstorming/SKILL.md`
    - Clear spec needing sizing → `skills/task-complexity-scoring/SKILL.md`

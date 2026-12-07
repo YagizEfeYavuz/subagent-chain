@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Use when creating a new agent-orchestra skill, editing an existing SKILL.md, refining trigger descriptions, or verifying that a skill measurably improves agent behavior.
+description: Use when creating a new subagent-chain skill, editing an existing SKILL.md, refining trigger descriptions, or verifying that a skill measurably improves agent behavior.
 ---
 
 # Writing Skills
@@ -60,5 +60,5 @@ Treat skill authoring like Test-Driven Development:
 
 ## Next skill
 
-- Register the new skill in the decision map: [using-agent-orchestra](../using-agent-orchestra/SKILL.md)
+- Register the new skill in the decision map: [using-subagent-chain](../using-subagent-chain/SKILL.md)
 - Confirm all checks pass before committing: [verification-before-completion](../verification-before-completion/SKILL.md)

@@ -1,6 +1,6 @@
-# Contributing to Agent Orchestra
+# Contributing to Subagent Chain
 
-Thank you for contributing to **agent-orchestra**! We welcome new skills, refinements to existing orchestration protocols, CLI improvements, and real-world examples.
+Thank you for contributing to **subagent-chain**! We welcome new skills, refinements to existing orchestration protocols, CLI improvements, and real-world examples.
 
 ## Language and Naming Conventions
 

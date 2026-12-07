@@ -1,9 +1,9 @@
 ---
-name: using-agent-orchestra
-description: Use when starting any multi-step task, coordinating subagents, or deciding which agent-orchestra skill applies before planning or dispatching work.
+name: using-subagent-chain
+description: Use when starting any multi-step task, coordinating subagents, or deciding which subagent-chain skill applies before planning or dispatching work.
 ---
 
-# Using Agent Orchestra
+# Using Subagent Chain
 
 **IRON LAW:** NEVER spawn a subagent or skip to execution without routing through this map first. Every skill owns one responsibility; follow the chain strictly and cross-reference instead of improvising.
 
@@ -69,7 +69,7 @@ description: Use when starting any multi-step task, coordinating subagents, or d
 
 | Phase | Skill | Core Responsibility |
 |---|---|---|
-| Entry | `using-agent-orchestra` | Single-page map and routing gate |
+| Entry | `using-subagent-chain` | Single-page map and routing gate |
 | Spec | `agent-brainstorming` | Clarify requirements and produce a written spec |
 | Sizing | `task-complexity-scoring` | Score task 1-5 across 6 dimensions |
 | Scaling | `adaptive-agent-scaling` | Set and dynamically adjust subagent count and waves |

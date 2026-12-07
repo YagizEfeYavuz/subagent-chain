@@ -85,7 +85,7 @@ export function initProject({ targetDir = process.cwd(), force = false } = {}) {
     skipped.push(agentsDest);
   }
 
-  const configDest = path.join(resolved, '.agent-orchestra.json');
+  const configDest = path.join(resolved, '.subagent-chain.json');
   if (!fs.existsSync(configDest) || force) {
     fs.writeFileSync(configDest, JSON.stringify(DEFAULT_PROJECT_CONFIG, null, 2) + '\n', 'utf8');
     created.push(configDest);
@@ -110,7 +110,7 @@ export function installOrchestra({ target = 'all', homeDir = os.homedir(), dryRu
   for (const t of targets) {
     if (t === 'antigravity') {
       const pluginsRoot = path.join(homeDir, '.gemini', 'config', 'plugins');
-      const pluginDest = path.join(pluginsRoot, 'agent-orchestra');
+      const pluginDest = path.join(pluginsRoot, 'subagent-chain');
       actions.push({ target: 'antigravity', action: 'link-plugin', destination: pluginDest });
       if (!dryRun) {
         fs.mkdirSync(pluginsRoot, { recursive: true });
@@ -179,7 +179,7 @@ export function uninstallOrchestra({ target = 'all', homeDir = os.homedir(), dry
 
   for (const t of targets) {
     if (t === 'antigravity') {
-      const pluginDest = path.join(homeDir, '.gemini', 'config', 'plugins', 'agent-orchestra');
+      const pluginDest = path.join(homeDir, '.gemini', 'config', 'plugins', 'subagent-chain');
       if (fs.lstatSync(pluginDest, { throwIfNoEntry: false })) {
         removed.push({ target: 'antigravity', path: pluginDest });
         if (!dryRun) {
@@ -224,9 +224,9 @@ export function uninstallOrchestra({ target = 'all', homeDir = os.homedir(), dry
 export function runDoctor({ homeDir = os.homedir() } = {}) {
   const nodeMajor = Number(process.versions.node.split('.')[0]);
   const skillReport = validateSkillsDirectory(path.join(PACKAGE_ROOT, 'skills'));
-  const agyPlugin = path.join(homeDir, '.gemini', 'config', 'plugins', 'agent-orchestra');
+  const agyPlugin = path.join(homeDir, '.gemini', 'config', 'plugins', 'subagent-chain');
   const claudeCmd = path.join(homeDir, '.claude', 'commands', 'scoreandopensubagents.md');
-  const agentsSkill = path.join(homeDir, '.agents', 'skills', 'using-agent-orchestra', 'SKILL.md');
+  const agentsSkill = path.join(homeDir, '.agents', 'skills', 'using-subagent-chain', 'SKILL.md');
 
   const checks = [
     { name: 'node-version', ok: nodeMajor >= 18, detail: `Node.js v${process.versions.node} (requires >=18)` },
@@ -244,15 +244,15 @@ export function runCli(argv) {
   const [command, ...rest] = argv;
 
   if (command === '--version' || command === '-v') {
-    console.log(`agent-orchestra v${pkgJson.version}`);
+    console.log(`subagent-chain v${pkgJson.version}`);
     return 0;
   }
 
   if (!command || command === '--help' || command === '-h') {
-    console.log(`agent-orchestra v${pkgJson.version} — Multi-subagent skill chain & offline CLI toolkit
+    console.log(`subagent-chain v${pkgJson.version} — Multi-subagent skill chain & offline CLI toolkit
 
 Usage:
-  agent-orchestra <command> [args...]
+  subagent-chain <command> [args...]
 
 Orchestration Commands:
   estimate <task-spec.json>       Score task complexity (1-5 across 6 dimensions)
@@ -264,11 +264,11 @@ Orchestration Commands:
   validate-skills                 Validate all skills/*/SKILL.md files & reachability
 
 Setup & Diagnostics:
-  init [dir] [--force]            Bootstrap a project with AGENTS.md & .agent-orchestra.json
+  init [dir] [--force]            Bootstrap a project with AGENTS.md & .subagent-chain.json
   install [--target antigravity|claude|agents|all] [--dry-run]
                                   Install skills and slash commands for your local AI runtime
   uninstall [--target antigravity|claude|agents|all] [--dry-run]
-                                  Remove installed agent-orchestra skills and commands
+                                  Remove installed subagent-chain skills and commands
   list [--json]                   List all 18 skills and 8 slash commands
   doctor [--json]                 Verify Node version, skills integrity, and local installs
   --version                       Print CLI version`);
@@ -282,7 +282,7 @@ Setup & Diagnostics:
     if (jsonOutput) {
       console.log(JSON.stringify(assets, null, 2));
     } else {
-      console.log(`agent-orchestra v${assets.version} — ${assets.skills.length} Skills & ${assets.commands.length} Commands\n`);
+      console.log(`subagent-chain v${assets.version} — ${assets.skills.length} Skills & ${assets.commands.length} Commands\n`);
       console.log('Slash Commands:');
       for (const c of assets.commands) {
         console.log(`  ${c.command.padEnd(24)} ${c.summary}`);
@@ -309,7 +309,7 @@ Setup & Diagnostics:
     if (jsonOutput) {
       console.log(JSON.stringify(report, null, 2));
     } else {
-      console.log(`agent-orchestra doctor (v${report.version})`);
+      console.log(`subagent-chain doctor (v${report.version})`);
       for (const c of report.checks) {
         const badge = c.ok ? '[OK]  ' : (c.optional ? '[INFO]' : '[FAIL]');
         console.log(`  ${badge} ${c.name.padEnd(20)} ${c.detail}`);
@@ -348,7 +348,7 @@ Setup & Diagnostics:
 
   const scriptRel = SCRIPT_COMMANDS[command];
   if (!scriptRel) {
-    console.error(`Error: Unknown command "${command}". Run "agent-orchestra --help" for available commands.`);
+    console.error(`Error: Unknown command "${command}". Run "subagent-chain --help" for available commands.`);
     return 1;
   }
 

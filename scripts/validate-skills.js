@@ -153,10 +153,10 @@ export function validateSkillsDirectory(skillsDir) {
 
   // Verify skill graph reachability from entry skill when present
   const unreachableSkills = [];
-  if (knownSkills.has('using-agent-orchestra')) {
+  if (knownSkills.has('using-subagent-chain')) {
     const graph = new Map(results.map((r) => [r.skill, r.nextSkills]));
-    const visited = new Set(['using-agent-orchestra']);
-    const queue = ['using-agent-orchestra'];
+    const visited = new Set(['using-subagent-chain']);
+    const queue = ['using-subagent-chain'];
 
     while (queue.length > 0) {
       const cur = queue.shift();
@@ -171,7 +171,7 @@ export function validateSkillsDirectory(skillsDir) {
     for (const r of results) {
       if (!visited.has(r.skill)) {
         unreachableSkills.push(r.skill);
-        r.errors.push(`Skill "${r.skill}" is unreachable from "using-agent-orchestra" via Next skill links.`);
+        r.errors.push(`Skill "${r.skill}" is unreachable from "using-subagent-chain" via Next skill links.`);
         r.valid = false;
         totalErrors++;
       }

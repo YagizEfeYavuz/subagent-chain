@@ -11,7 +11,7 @@ import {
   runCli,
   runDoctor,
   uninstallOrchestra
-} from '../bin/agent-orchestra.js';
+} from '../bin/subagent-chain.js';
 
 const tempDirs = [];
 
@@ -27,7 +27,7 @@ afterEach(() => {
   }
 });
 
-describe('agent-orchestra CLI', () => {
+describe('subagent-chain CLI', () => {
   it('supports dry-run install without writing files to disk', () => {
     const fakeHome = makeTempDir();
     const res = installOrchestra({ target: 'all', homeDir: fakeHome, dryRun: true });
@@ -42,7 +42,7 @@ describe('agent-orchestra CLI', () => {
     const res = installOrchestra({ target: 'all', homeDir: fakeHome, dryRun: false });
     expect(res.installed).toBe(true);
 
-    const agyPlugin = path.join(fakeHome, '.gemini', 'config', 'plugins', 'agent-orchestra');
+    const agyPlugin = path.join(fakeHome, '.gemini', 'config', 'plugins', 'subagent-chain');
     expect(fs.lstatSync(agyPlugin).isSymbolicLink()).toBe(true);
     expect(fs.existsSync(path.join(agyPlugin, 'plugin.json'))).toBe(true);
 
@@ -59,13 +59,13 @@ describe('agent-orchestra CLI', () => {
     expect(fs.lstatSync(agyPlugin, { throwIfNoEntry: false })).toBeUndefined();
   });
 
-  it('bootstraps a project directory with AGENTS.md and .agent-orchestra.json without overwriting unless --force', () => {
+  it('bootstraps a project directory with AGENTS.md and .subagent-chain.json without overwriting unless --force', () => {
     const projectDir = makeTempDir('ao-init-');
     const first = initProject({ targetDir: projectDir });
     expect(first.created).toHaveLength(2);
     expect(first.skipped).toHaveLength(0);
     expect(fs.existsSync(path.join(projectDir, 'AGENTS.md'))).toBe(true);
-    expect(fs.existsSync(path.join(projectDir, '.agent-orchestra.json'))).toBe(true);
+    expect(fs.existsSync(path.join(projectDir, '.subagent-chain.json'))).toBe(true);
 
     const second = initProject({ targetDir: projectDir, force: false });
     expect(second.created).toHaveLength(0);
@@ -79,15 +79,15 @@ describe('agent-orchestra CLI', () => {
     expect(assets.commands.some((c) => c.command === '/scoreandopensubagents')).toBe(true);
   });
 
-  it('executes real CLI subprocesses with --json and loads .agent-orchestra.json caps automatically', () => {
+  it('executes real CLI subprocesses with --json and loads .subagent-chain.json caps automatically', () => {
     const projectDir = makeTempDir('ao-cfg-');
     fs.writeFileSync(
-      path.join(projectDir, '.agent-orchestra.json'),
+      path.join(projectDir, '.subagent-chain.json'),
       JSON.stringify({ max_agents: 4, conflict_cap: 4, budget_cap: 6, model_limit: 8 }),
       'utf8'
     );
 
-    const cliBin = path.join(PACKAGE_ROOT, 'bin', 'agent-orchestra.js');
+    const cliBin = path.join(PACKAGE_ROOT, 'bin', 'subagent-chain.js');
     const rawScale = execFileSync(
       process.execPath,
       [cliBin, 'scale', '--score', '4', '--subtasks', '9', '--json'],
@@ -99,7 +99,7 @@ describe('agent-orchestra CLI', () => {
     expect(parsed.waves).toBe(3);
 
     const versionOut = execFileSync(process.execPath, [cliBin, '--version'], { encoding: 'utf8' });
-    expect(versionOut.trim()).toMatch(/^agent-orchestra v\d+\.\d+\.\d+$/);
+    expect(versionOut.trim()).toMatch(/^subagent-chain v\d+\.\d+\.\d+$/);
   });
 
   it('rejects invalid targets and unknown CLI subcommands', () => {
