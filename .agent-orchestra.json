@@ -1,0 +1,9 @@
+{
+  "max_agents": 8,
+  "max_depth": 2,
+  "token_budget": 150000,
+  "tokens_per_agent": 15000,
+  "max_cost": 20,
+  "cost_per_agent": 2,
+  "model_limit": 10
+}

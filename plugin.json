@@ -1,0 +1,9 @@
+{
+  "name": "agent-orchestra",
+  "author": "YagizEfe-dev",
+  "homepage": "https://github.com/YagizEfe-dev/agent-orchestra",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YagizEfe-dev/agent-orchestra.git"
+  }
+}

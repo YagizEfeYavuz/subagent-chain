@@ -1,0 +1,10 @@
+{
+  "score": 4,
+  "subtasks": 3,
+  "discovered": 5,
+  "failures": 2,
+  "max_agents": 8,
+  "conflict_cap": 8,
+  "budget_cap": 10,
+  "model_limit": 10
+}

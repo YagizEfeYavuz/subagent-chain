@@ -1,0 +1,52 @@
+[
+  {
+    "agent": "coder-webhook",
+    "task": "T1-webhook-signature",
+    "start": "2026-12-07T09:00:00Z",
+    "end": "2026-12-07T09:04:30Z",
+    "status": "completed",
+    "retries": 1,
+    "tokens": 18500,
+    "error": null
+  },
+  {
+    "agent": "coder-refund",
+    "task": "T2-refund-client",
+    "start": "2026-12-07T09:00:00Z",
+    "end": "2026-12-07T09:03:10Z",
+    "status": "completed",
+    "retries": 0,
+    "tokens": 14100,
+    "error": null
+  },
+  {
+    "agent": "coder-idempotency",
+    "task": "T3-idempotency-store",
+    "start": "2026-12-07T09:00:00Z",
+    "end": "2026-12-07T09:02:45Z",
+    "status": "completed",
+    "retries": 0,
+    "tokens": 12400,
+    "error": null
+  },
+  {
+    "agent": "reviewer-spec",
+    "task": "R1-stage1-spec-review",
+    "start": "2026-12-07T09:04:40Z",
+    "end": "2026-12-07T09:06:15Z",
+    "status": "completed",
+    "retries": 0,
+    "tokens": 9800,
+    "error": null
+  },
+  {
+    "agent": "reviewer-quality",
+    "task": "R2-stage2-quality-review",
+    "start": "2026-12-07T09:06:20Z",
+    "end": "2026-12-07T09:08:05Z",
+    "status": "completed",
+    "retries": 0,
+    "tokens": 11200,
+    "error": null
+  }
+]

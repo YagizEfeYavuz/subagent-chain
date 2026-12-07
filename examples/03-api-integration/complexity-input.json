@@ -1,0 +1,19 @@
+{
+  "title": "Payment Webhook and Refund API Integration",
+  "dimensions": {
+    "scope": 2,
+    "ambiguity": 1,
+    "independent_subtasks": 2,
+    "dependency_density": 2,
+    "verification_cost": 2,
+    "failure_cost": 3
+  },
+  "notes": {
+    "scope": "Webhook verifier, refund client, idempotency store, and controller wiring",
+    "ambiguity": "Provider API docs are explicit",
+    "independent_subtasks": "3 independent modules plus 1 integration wave",
+    "dependency_density": "Controller depends on all 3 Wave 1 modules",
+    "verification_cost": "Requires mock HTTP contract tests and two-stage review",
+    "failure_cost": "Financial transactions and double-refund risk"
+  }
+}

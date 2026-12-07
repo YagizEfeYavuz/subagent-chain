@@ -1,0 +1,67 @@
+{
+  "name": "agent-orchestra",
+  "version": "1.0.0",
+  "description": "An interconnected skill chain and CLI toolkit for orchestrating, scaling, and verifying multi-subagent systems.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "agent-orchestra": "./bin/agent-orchestra.js"
+  },
+  "files": [
+    ".agent-orchestra.json",
+    "bin/",
+    "commands/",
+    "examples/",
+    "rules/",
+    "scripts/",
+    "skills/",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "plugin.json",
+    "README.md",
+    "README.tr.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "subagents",
+    "multi-agent",
+    "orchestration",
+    "skills",
+    "claude-code",
+    "agent-skills",
+    "workflow"
+  ],
+  "homepage": "https://github.com/YagizEfe-dev/agent-orchestra#readme",
+  "bugs": {
+    "url": "https://github.com/YagizEfe-dev/agent-orchestra/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YagizEfe-dev/agent-orchestra.git"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "validate": "node scripts/validate-brief.js",
+    "check-conflicts": "node scripts/check-conflicts.js",
+    "analyze": "node scripts/analyze-logs.js",
+    "merge": "node scripts/merge-results.js",
+    "estimate": "node scripts/estimate-complexity.js",
+    "scale": "node scripts/recommend-agent-count.js",
+    "validate-skills": "node scripts/validate-skills.js",
+    "doctor": "node bin/agent-orchestra.js doctor",
+    "list": "node bin/agent-orchestra.js list"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.5"
+  }
+}

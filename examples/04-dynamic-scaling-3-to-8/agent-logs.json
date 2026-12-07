@@ -1,0 +1,32 @@
+[
+  {
+    "agent": "coder-users",
+    "task": "M1-users-v2",
+    "start": "2026-12-07T11:00:00Z",
+    "end": "2026-12-07T11:03:20Z",
+    "status": "completed",
+    "retries": 0,
+    "tokens": 13500,
+    "error": null
+  },
+  {
+    "agent": "coder-invoices",
+    "task": "M3-invoices-v2",
+    "start": "2026-12-07T11:00:00Z",
+    "end": "2026-12-07T11:03:50Z",
+    "status": "completed",
+    "retries": 0,
+    "tokens": 14200,
+    "error": null
+  },
+  {
+    "agent": "coder-projects",
+    "task": "M2-projects-v2",
+    "start": "2026-12-07T11:00:00Z",
+    "end": "2026-12-07T11:09:40Z",
+    "status": "failed",
+    "retries": 2,
+    "tokens": 39800,
+    "error": "Scope overload: projects module couples 5 separate legacy sub-services (boards, tasks, comments, attachments, permissions)."
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "id": "T1-auth-errors",
+      "agent": "coder-auth",
+      "wave": 1,
+      "writeFiles": ["src/auth/", "tests/auth/"],
+      "readFiles": ["src/errors/app-error.js"]
+    },
+    {
+      "id": "T2-billing-errors",
+      "agent": "coder-billing",
+      "wave": 1,
+      "writeFiles": ["src/billing/", "tests/billing/"],
+      "readFiles": ["src/errors/app-error.js"]
+    },
+    {
+      "id": "T3-notifications-errors",
+      "agent": "coder-notifications",
+      "wave": 1,
+      "writeFiles": ["src/notifications/", "tests/notifications/"],
+      "readFiles": ["src/errors/app-error.js"]
+    },
+    {
+      "id": "T4-app-error-handler",
+      "agent": "orchestrator-integrator",
+      "wave": 2,
+      "writeFiles": ["src/app.js", "tests/integration/error-handler.test.js"],
+      "readFiles": ["src/errors/app-error.js", "src/auth/", "src/billing/", "src/notifications/"]
+    }
+  ]
+}

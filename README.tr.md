@@ -1,0 +1,207 @@
+> **Dil:** [English](README.md) | **Türkçe**
+
+# Agent Orchestra
+
+[![CI](https://github.com/YagizEfe-dev/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfe-dev/agent-orchestra/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
+
+**Çoklu subagent (alt ajan) sistemlerini planlamak, zorluğa ve bağımsız iş sayısına göre dinamik ölçeklemek, yürütmek ve doğrulamak için birbirine bağlı skill zinciri ve çevrimdışı CLI araç takımı.**
+
+Modüler ajan skill sistemlerinden ilham alan `agent-orchestra`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **18 skill**, **8 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
+
+## Neden Agent Orchestra?
+
+Çoklu ajan iş akışları genelde öngörülebilir hatalarla bozulur: birbirine bağlı görevlere gereğinden fazla ve çakışan ajan başlatmak, belirsiz brief yazmak, kod incelemesini atlamak, bozuk prompt'u sonsuz döngüde yeniden denemek veya bir ajanın "bitti" demesine kanıtsız güvenmek.
+
+`agent-orchestra` dört temel kuralı zorunlu kılar:
+
+1. **Zorluğa değil, bağımsız alt görev sayısına göre ölçekle.** Ajan sayısı `min(bağımsız_alt_görevler, bütçe_tavanı, çakışma_tavanı, model_limiti)` formülüyle belirlenir; tavan aşılırsa iş sıralı dalgalara (waves) bölünür.
+2. **İş sırasında canlı ölçekleme.** Görev beklenenden zor çıkarsa (`2+` hata veya yeni keşfedilen alt görevler) ya da kolaylaşırsa `/scale-agents` sayıyı yeniden hesaplar ve her değişikliği gerekçesiyle loglar.
+3. **Münhasır dosya sahipliği ve iki aşamalı inceleme.** Aynı dalgadaki ajanlar asla aynı dosyaya yazmaz; Puan 4-5 kod değişiklikleri önce 1. Aşama (Spec Uyumu), ardından 2. Aşama (Kod Kalitesi) incelemesinden geçer.
+4. **Tamamlamadan önce kanıt.** Bir alt ajanın "done" demesi asla yeterli değildir; her teslimde güncel komut çıktısı, çıkış kodu `0`, test sayıları veya doğrulanmış diff zorunludur.
+
+---
+
+## Akış Şeması
+
+```text
+[using-agent-orchestra]
+          |
+          v
+[agent-brainstorming] ---> [task-complexity-scoring (1-5)]
+                                   |
+                   Puan 1? --EVET--+--> Tek başına yürüt -> [verification-before-completion]
+                       |
+                     HAYIR (Puan 2-5)
+                       v
+            [adaptive-agent-scaling] <======== (iş sırasında: /scale-agents)
+                       |
+      +----------------+----------------+
+      |                                 |
+[orchestration-patterns]       [task-decomposition]
+[model-routing-and-cost]                |
+[context-management]           [file-ownership-and-conflicts]
+      |                                 |
+      +----------------+----------------+
+                       v
+             [writing-agent-briefs]
+                       |
+         +-------------+-------------+
+         |                           |
+[dispatching-parallel-agents]  [subagent-driven-development]
+         |                           |
+         +-------------+-------------+
+                       v
+              [handoff-protocols]
+                  /         \
+            Hata mı?        Başarılı
+              /                 \
+     [failure-recovery]    [result-merging]
+     [debugging-agent-systems]    |
+                                  v
+                    [verification-before-completion]
+```
+
+---
+
+## Kurulum
+
+### Gereksinimler
+- Node.js `>= 18.0.0` (ESM, çevrimdışı CLI araçları — ağ çağrısı veya API anahtarı gerekmez).
+
+### Klonlama ve CLI Bağımlılıklarının Kurulumu
+
+```bash
+git clone https://github.com/YagizEfe-dev/agent-orchestra.git
+cd agent-orchestra
+npm install
+npm test
+npm run validate-skills
+```
+
+### Skill ve Komut Kurulumu (Dünyanın Her Yerinden Tek Komutla)
+
+Herhangi bir bilgisayardan doğrudan GitHub üzerinden kurup AI araçlarına bağlayabilirsiniz:
+
+```bash
+# Seçenek A: Doğrudan GitHub üzerinden (dünyanın her yerindeki PC'lerde çalışır)
+npm install -g github:YagizEfe-dev/agent-orchestra
+agent-orchestra install --target all
+agent-orchestra doctor
+
+# Seçenek B: Yerel klon üzerinden
+node bin/agent-orchestra.js install --target antigravity   # Antigravity eklentisi (~/.gemini/config/plugins/agent-orchestra)
+node bin/agent-orchestra.js install --target claude        # Claude Code (~/.claude/commands ve ~/.claude/skills)
+node bin/agent-orchestra.js install --target agents        # Genel ajanlar (~/.agents/skills)
+```
+
+### Herhangi Bir Projeyi Başlatma (`init`)
+
+Bir proje köküne `AGENTS.md` ve özelleştirilebilir `.agent-orchestra.json` tavan yapılandırmasını otomatik ekleyin:
+
+```bash
+agent-orchestra init /proje/yolu
+```
+
+`recommend-agent-count.js` (`agent-orchestra scale`) geçerli dizindeki `.agent-orchestra.json` dosyasını (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`) otomatik okur; komut satırı bayrakları her zaman proje varsayılanlarını ezer.
+
+Diğer yararlı CLI komutları:
+- `agent-orchestra list` — 18 skill ve 8 slash komutunu listeler
+- `agent-orchestra doctor` — Node.js sürümü, skill grafiği ve yerel AI kurulumlarını denetler
+- `agent-orchestra uninstall --target all` — Kurulu eklenti/komut/skill dosyalarını temizler
+
+---
+
+## Hızlı Başlangıç
+
+1. **Görevi 6 boyutta (1-5 arası) puanlayın:**
+   ```bash
+   npm run estimate -- examples/01-parallel-research/complexity-input.json
+   ```
+
+2. **Önerilen ajan sayısını ve dalga planını hesaplayın:**
+   ```bash
+   npm run scale -- --score 4 --subtasks 7 --max-agents 8 --conflict-cap 8 --budget-cap 10 --model-limit 10
+   # Çıktı: Score 4, 7 independent subtask(s), cap 8 — launching 7 agent(s).
+   ```
+
+3. **Dağıtımdan önce dosya çakışmalarını kontrol edin:**
+   ```bash
+   npm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json
+   ```
+
+4. **Alt ajan brief'ini doğrulayın:**
+   ```bash
+   npm run validate -- examples/02-multi-module-refactor/brief-coder.md
+   ```
+
+5. **JSON yürütme loglarını analiz edin veya doğrulanmış çıktıları birleştirin:**
+   ```bash
+   npm run analyze -- examples/04-dynamic-scaling-3-to-8/agent-logs.json
+   npm run merge -- examples/01-parallel-research/results.json
+   ```
+
+---
+
+## Skill Listesi (18 Bağlantılı Skill)
+
+| # | Skill | Görevi |
+|---|---|---|
+| 1 | [using-agent-orchestra](skills/using-agent-orchestra/SKILL.md) | Tek sayfalık skill haritası ve yönlendirme karar ağacı |
+| 2 | [agent-brainstorming](skills/agent-brainstorming/SKILL.md) | Dağıtımdan önce belirsiz hedefleri netleştirir ve yazılı spec çıkarır |
+| 3 | [task-complexity-scoring](skills/task-complexity-scoring/SKILL.md) | Görevi 6 boyutta (her biri 0-3) puanlayıp 1-5 arasına normalize eder |
+| 4 | [adaptive-agent-scaling](skills/adaptive-agent-scaling/SKILL.md) | Ajan sayısını bağımsız alt görevlere, tavanlara ve canlı sinyallere göre ayarlar |
+| 5 | [task-decomposition](skills/task-decomposition/SKILL.md) | Spec'i atomik bağımsız/bağımlı adımlara ve bağımlılık grafiğine (DAG) böler |
+| 6 | [writing-agent-briefs](skills/writing-agent-briefs/SKILL.md) | 5 rol şablonuyla (`researcher`, `coder`, `reviewer`, `test-writer`, `summarizer`) kendi kendine yeterli brief yazar |
+| 7 | [dispatching-parallel-agents](skills/dispatching-parallel-agents/SKILL.md) | Çakışmasız paralel dalgaları tavanlara uyarak başlatır |
+| 8 | [subagent-driven-development](skills/subagent-driven-development/SKILL.md) | Kod geliştirme + zorunlu iki aşamalı inceleme (önce spec uyumu, sonra kod kalitesi) |
+| 9 | [file-ownership-and-conflicts](skills/file-ownership-and-conflicts/SKILL.md) | Münhasır dosya yazma sahipliğini uygular ve `conflict_cap` değerini hesaplar |
+| 10 | [handoff-protocols](skills/handoff-protocols/SKILL.md) | Ajanlar arası kanıt destekli yapılandırılmış devir teslim formatını tanımlar |
+| 11 | [result-merging](skills/result-merging/SKILL.md) | Doğrulanmış çıktıları birleştirir, dosya ve anlam çakışmalarını yakalar |
+| 12 | [failure-recovery](skills/failure-recovery/SKILL.md) | 3 aşamalı kurtarma merdiveni (brief düzelt -> görevi böl -> devral/kullanıcıya sor) |
+| 13 | [verification-before-completion](skills/verification-before-completion/SKILL.md) | "Bitti" demeden önce güncel komut çıktısı, test veya diff kanıtı zorunlu kılar |
+| 14 | [model-routing-and-cost](skills/model-routing-and-cost/SKILL.md) | Model adı yazmadan `strong`, `medium`, `fast` katmanlarına görev yönlendirir |
+| 15 | [context-management](skills/context-management/SKILL.md) | Brief bağlamını yalın tutar, büyük çıktıları dosyalarla aktarır |
+| 16 | [orchestration-patterns](skills/orchestration-patterns/SKILL.md) | Orchestrator-worker, pipeline, debate/ensemble ve map-reduce kalıplarını seçer |
+| 17 | [debugging-agent-systems](skills/debugging-agent-systems/SKILL.md) | Yapılandırılmış JSON logları inceleyerek hata, yeniden deneme ve token darboğazlarını bulur |
+| 18 | [writing-skills](skills/writing-skills/SKILL.md) | Skill'siz ve skill'li karşılaştırmalı testle yeni skill geliştirme rehberi |
+
+---
+
+## Operasyonel Komutlar
+
+| Komut | Dosya | Açıklama |
+|---|---|---|
+| `/plan-agents` | [commands/plan-agents.md](commands/plan-agents.md) | Hedefi netleştir, puanla, ölçekle, böl ve dosya çakışmasını kontrol et |
+| `/dispatch` | [commands/dispatch.md](commands/dispatch.md) | Ön kontrolleri geçir ve sıradaki dalgayı paralel başlat |
+| `/review-agents` | [commands/review-agents.md](commands/review-agents.md) | 1. Aşama (spec) + 2. Aşama (kalite) incelemesi yap ve birleştir |
+| `/debug-agents` | [commands/debug-agents.md](commands/debug-agents.md) | JSON yürütme loglarını analiz et ve kurtarma merdivenini uygula |
+| `/scale-agents` | [commands/scale-agents.md](commands/scale-agents.md) | Mevcut işin ajan sayısını, dalgalarını ve tavanlarını canlı yeniden değerlendir |
+| `/scoreandopensubagents` | [commands/scoreandopensubagents.md](commands/scoreandopensubagents.md) | Tek adımda akış: görevi puanla (1-5), güvenli ajan sayısını hesapla, çakışmaları kontrol et ve subagent'ları başlat |
+| `/checkandmerge` | [commands/checkandmerge.md](commands/checkandmerge.md) | Tek adımda birleştirme: kanıt kontrolü, iki aşamalı inceleme, merge ve final doğrulama |
+| `/debugandrecover` | [commands/debugandrecover.md](commands/debugandrecover.md) | Tek adımda hata kurtarma: JSON log analizi, anomali tespiti ve 3 aşamalı kurtarma |
+
+---
+
+## Uçtan Uca Örnekler
+
+1. **[01 — Paralel Araştırma (Map-Reduce)](examples/01-parallel-research/README.md):** 4 mesaj kuyruğu teknolojisinin paralel değerlendirilmesi (`4 researcher -> 1 summarizer`).
+2. **[02 — Çok Modüllü Kod Değişikliği](examples/02-multi-module-refactor/README.md):** `auth`, `billing` ve `notifications` modüllerinin 1. Dalgada çakışmasız yenilenmesi ve 2. Dalgada `src/app.js` entegrasyonu.
+3. **[03 — Harici API Entegrasyonu](examples/03-api-integration/README.md):** Puan 4 riskli ödeme webhook/iade entegrasyonunda zorluğa rağmen 3 bağımsız modül için 3 ajan + iki aşamalı inceleme kullanımı.
+4. **[04 — Dinamik Ölçekleme (3 Ajandan 8 Ajana)](examples/04-dynamic-scaling-3-to-8/README.md):** Puan 3 ve 3 ajanla başlayan bir geçiş işinin 2 yeniden deneme ve 5 yeni modül keşfi sonrası `/scale-agents` ile Puan 4 ve 8 ajana ölçeklenmesi.
+
+---
+
+## Katkı Rehberi
+
+Katkılarınız memnuniyetle karşılanır! Pull Request açmadan önce [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ve `skills/writing-skills/SKILL.md` dosyalarını inceleyin ve şu komutları çalıştırın:
+
+```bash
+npm test
+npm run validate-skills
+```
+
+## Lisans
+
+MIT — ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.

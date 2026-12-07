@@ -1,0 +1,19 @@
+{
+  "title": "Evaluate 4 Message Queue Candidates",
+  "dimensions": {
+    "scope": 2,
+    "ambiguity": 2,
+    "independent_subtasks": 2,
+    "dependency_density": 0,
+    "verification_cost": 2,
+    "failure_cost": 1
+  },
+  "notes": {
+    "scope": "4 independent technical domains evaluated against a shared rubric",
+    "ambiguity": "Open architecture comparison with defined rubric",
+    "independent_subtasks": "4 completely independent research tracks",
+    "dependency_density": "Zero shared mutable files across researchers",
+    "verification_cost": "Requires source verification and cross-check by reducer",
+    "failure_cost": "Decision document only; no production mutations"
+  }
+}

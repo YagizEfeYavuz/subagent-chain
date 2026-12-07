@@ -1,0 +1,74 @@
+[
+  {
+    "agent": "researcher-postgres",
+    "task": "R1-postgres-listen",
+    "status": "completed",
+    "summary": "PostgreSQL LISTEN/NOTIFY has zero new infrastructure cost but lacks durable consumer offsets unless paired with a polling table.",
+    "modifiedFiles": ["reports/research-postgres.md"],
+    "artifacts": ["reports/research-postgres.md"],
+    "findings": [
+      "LISTEN/NOTIFY payloads are limited to 8000 bytes and are ephemeral without a backing table.",
+      "Zero additional cluster ops since PostgreSQL 16 is already deployed."
+    ],
+    "openRisks": ["High-frequency polling tables can cause table bloat without aggressive autovacuum."],
+    "evidence": {
+      "command": "test -s reports/research-postgres.md && echo OK",
+      "exitCode": 0,
+      "summary": "Report verified (5/5 rubric criteria answered)"
+    }
+  },
+  {
+    "agent": "researcher-redis",
+    "task": "R2-redis-streams",
+    "status": "completed",
+    "summary": "Redis Streams offers low latency and consumer groups with AOF durability, constrained by memory ceiling for 7-day retention.",
+    "modifiedFiles": ["reports/research-redis-streams.md"],
+    "artifacts": ["reports/research-redis-streams.md"],
+    "findings": [
+      "XREADGROUP supports at-least-once delivery and pending-entry claiming.",
+      "7-day retention requires careful RAM sizing and MAXLEN trimming."
+    ],
+    "openRisks": ["Memory exhaustion risk under traffic spikes if retention is uncapped."],
+    "evidence": {
+      "command": "test -s reports/research-redis-streams.md && echo OK",
+      "exitCode": 0,
+      "summary": "Report verified (5/5 rubric criteria answered)"
+    }
+  },
+  {
+    "agent": "researcher-rabbit",
+    "task": "R3-rabbitmq",
+    "status": "completed",
+    "summary": "RabbitMQ Quorum Queues provide strong durability and mature dead-letter routing at moderate Erlang/cluster ops overhead.",
+    "modifiedFiles": ["reports/research-rabbitmq.md"],
+    "artifacts": ["reports/research-rabbitmq.md"],
+    "findings": [
+      "Quorum queues replicate via Raft for strong durability.",
+      "Mature Node.js amqplib ecosystem with built-in dead-letter exchanges."
+    ],
+    "openRisks": ["Requires dedicated monitoring for Erlang memory alarms and queue depth."],
+    "evidence": {
+      "command": "test -s reports/research-rabbitmq.md && echo OK",
+      "exitCode": 0,
+      "summary": "Report verified (5/5 rubric criteria answered)"
+    }
+  },
+  {
+    "agent": "researcher-nats",
+    "task": "R4-nats-jetstream",
+    "status": "completed",
+    "summary": "NATS JetStream delivers high throughput, Raft-replicated 7-day file storage, and minimal single-binary cluster operations.",
+    "modifiedFiles": ["reports/research-nats-jetstream.md"],
+    "artifacts": ["reports/research-nats-jetstream.md"],
+    "findings": [
+      "File-backed Raft streams comfortably handle 2,000 events/sec with 7-day retention.",
+      "Single Go binary keeps 3-node cluster operations lightweight."
+    ],
+    "openRisks": ["Team has no prior NATS operational experience."],
+    "evidence": {
+      "command": "test -s reports/research-nats-jetstream.md && echo OK",
+      "exitCode": 0,
+      "summary": "Report verified (5/5 rubric criteria answered)"
+    }
+  }
+]
