@@ -2,7 +2,7 @@
 
 # Agent Orchestra
 
-[![CI](https://github.com/YagizEfe-dev/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfe-dev/agent-orchestra/actions/workflows/ci.yml)
+[![CI](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
@@ -73,7 +73,7 @@ Multi-agent workflows usually fail in predictable ways: spawning too many confli
 ### Clone & Install CLI Dependencies
 
 ```bash
-git clone https://github.com/YagizEfe-dev/agent-orchestra.git
+git clone https://github.com/YagizEfeYavuz/agent-orchestra.git
 cd agent-orchestra
 npm install
 npm test
@@ -86,7 +86,7 @@ Install globally on any computer from GitHub (or npm once published) and link in
 
 ```bash
 # Option A: Install directly from GitHub (works on any machine worldwide)
-npm install -g github:YagizEfe-dev/agent-orchestra
+npm install -g github:YagizEfeYavuz/agent-orchestra
 agent-orchestra install --target all
 agent-orchestra doctor
 

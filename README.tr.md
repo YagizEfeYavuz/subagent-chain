@@ -2,7 +2,7 @@
 
 # Agent Orchestra
 
-[![CI](https://github.com/YagizEfe-dev/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfe-dev/agent-orchestra/actions/workflows/ci.yml)
+[![CI](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/agent-orchestra/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
@@ -73,7 +73,7 @@ Modüler ajan skill sistemlerinden ilham alan `agent-orchestra`, yapay zekâ kod
 ### Klonlama ve CLI Bağımlılıklarının Kurulumu
 
 ```bash
-git clone https://github.com/YagizEfe-dev/agent-orchestra.git
+git clone https://github.com/YagizEfeYavuz/agent-orchestra.git
 cd agent-orchestra
 npm install
 npm test
@@ -86,7 +86,7 @@ Herhangi bir bilgisayardan doğrudan GitHub üzerinden kurup AI araçlarına ba�
 
 ```bash
 # Seçenek A: Doğrudan GitHub üzerinden (dünyanın her yerindeki PC'lerde çalışır)
-npm install -g github:YagizEfe-dev/agent-orchestra
+npm install -g github:YagizEfeYavuz/agent-orchestra
 agent-orchestra install --target all
 agent-orchestra doctor
 

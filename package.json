@@ -38,13 +38,13 @@
     "agent-skills",
     "workflow"
   ],
-  "homepage": "https://github.com/YagizEfe-dev/agent-orchestra#readme",
+  "homepage": "https://github.com/YagizEfeYavuz/agent-orchestra#readme",
   "bugs": {
-    "url": "https://github.com/YagizEfe-dev/agent-orchestra/issues"
+    "url": "https://github.com/YagizEfeYavuz/agent-orchestra/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/YagizEfe-dev/agent-orchestra.git"
+    "url": "https://github.com/YagizEfeYavuz/agent-orchestra.git"
   },
   "scripts": {
     "test": "vitest run",

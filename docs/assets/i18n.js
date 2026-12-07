@@ -280,9 +280,9 @@
   };
 
   const installSnippets = {
-    all: `# Install globally from GitHub\nnpm install -g github:YagizEfe-dev/agent-orchestra\n\n# Link skills & slash commands to all runtimes\nagent-orchestra install --target all\nagent-orchestra doctor`,
-    antigravity: `# Link Antigravity plugin (~/.gemini/config/plugins/agent-orchestra)\nnpm install -g github:YagizEfe-dev/agent-orchestra\nagent-orchestra install --target antigravity\nagent-orchestra doctor`,
-    claude: `# Link Claude Code (~/.claude/commands & ~/.claude/skills)\nnpm install -g github:YagizEfe-dev/agent-orchestra\nagent-orchestra install --target claude\nagent-orchestra list`,
+    all: `# Install globally from GitHub\nnpm install -g github:YagizEfeYavuz/agent-orchestra\n\n# Link skills & slash commands to all runtimes\nagent-orchestra install --target all\nagent-orchestra doctor`,
+    antigravity: `# Link Antigravity plugin (~/.gemini/config/plugins/agent-orchestra)\nnpm install -g github:YagizEfeYavuz/agent-orchestra\nagent-orchestra install --target antigravity\nagent-orchestra doctor`,
+    claude: `# Link Claude Code (~/.claude/commands & ~/.claude/skills)\nnpm install -g github:YagizEfeYavuz/agent-orchestra\nagent-orchestra install --target claude\nagent-orchestra list`,
     project: `# Bootstrap AGENTS.md & .agent-orchestra.json in your repo\nagent-orchestra init /path/to/your-project\n\n# Score & check conflicts offline\nnpm run estimate -- examples/01-parallel-research/complexity-input.json\nnpm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json`
   };
 
