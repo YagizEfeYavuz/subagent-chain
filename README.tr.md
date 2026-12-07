@@ -3,6 +3,7 @@
 # Subagent Chain
 
 [![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
+[![npm sürümü](https://img.shields.io/npm/v/subagent-chain.svg)](https://www.npmjs.com/package/subagent-chain)
 [![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
 [![Skills](https://img.shields.io/badge/Skill-18%20Ba%C4%9Fl%C4%B1-7c3aed.svg)](#skill-listesi-18-ba%C4%9Flant%C4%B1l%C4%B1-skill)
 [![Commands](https://img.shields.io/badge/Komut-8%20Slash-0f766e.svg)](#operasyonel-komutlar)
@@ -84,17 +85,18 @@ npm run validate-skills
 
 ### Skill ve Komut Kurulumu (Dünyanın Her Yerinden Tek Komutla)
 
-Herhangi bir bilgisayardan doğrudan GitHub üzerinden kurup AI araçlarına bağlayabilirsiniz:
+Herhangi bir bilgisayardan doğrudan npm (veya GitHub) üzerinden kurup AI araçlarına bağlayabilirsiniz:
 
 ```bash
-# Seçenek A: Doğrudan GitHub üzerinden (allow-git=none kullanan npm 12+ dahil tüm sürümlerde çalışır)
-npm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz
-# Veya git kısayolu ile (npm 12+ üzerinde --allow-git=all gerekir):
-# npm install -g --allow-git=all github:YagizEfeYavuz/subagent-chain
+# Seçenek A: npm üzerinden kurulum (katı npm 12+ ayarlarında --allow-remote=all ekleyin)
+npm install -g subagent-chain
 subagent-chain install --target all
 subagent-chain doctor
 
-# Seçenek B: Yerel klon üzerinden
+# Seçenek B: Doğrudan GitHub üzerinden (npm 12+ üzerinde --allow-git=all --allow-remote=all gerekir)
+# npm install -g YagizEfeYavuz/subagent-chain
+
+# Seçenek C: Yerel klon üzerinden
 node bin/subagent-chain.js install --target antigravity   # Antigravity eklentisi (~/.gemini/config/plugins/subagent-chain)
 node bin/subagent-chain.js install --target claude        # Claude Code (~/.claude/commands ve ~/.claude/skills)
 node bin/subagent-chain.js install --target agents        # Genel ajanlar (~/.agents/skills)

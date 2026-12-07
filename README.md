@@ -3,6 +3,7 @@
 # Subagent Chain
 
 [![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/subagent-chain.svg)](https://www.npmjs.com/package/subagent-chain)
 [![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
 [![Skills](https://img.shields.io/badge/Skills-18%20Linked-7c3aed.svg)](#skill-directory-18-interconnected-skills)
 [![Commands](https://img.shields.io/badge/Commands-8%20Slash-0f766e.svg)](#operational-commands)
@@ -84,17 +85,18 @@ npm run validate-skills
 
 ### Installing Skills & Slash Commands (Any Machine, Worldwide)
 
-Install globally on any computer from GitHub (or npm once published) and link into your AI runtimes in two commands:
+Install globally on any computer from npm (or GitHub) and link into your AI runtimes in two commands:
 
 ```bash
-# Option A: Install directly from GitHub (works across all npm versions, including npm 12+ with allow-git=none)
-npm install -g https://github.com/YagizEfeYavuz/subagent-chain/archive/refs/heads/main.tar.gz
-# Or with git shorthand (requires --allow-git=all on npm 12+):
-# npm install -g --allow-git=all github:YagizEfeYavuz/subagent-chain
+# Option A: Install from npm (add --allow-remote=all on npm 12+ with strict remote defaults)
+npm install -g subagent-chain
 subagent-chain install --target all
 subagent-chain doctor
 
-# Option B: From a local clone
+# Option B: Install directly from GitHub (add --allow-git=all --allow-remote=all on npm 12+)
+# npm install -g YagizEfeYavuz/subagent-chain
+
+# Option C: From a local clone
 node bin/subagent-chain.js install --target antigravity   # Antigravity plugin (~/.gemini/config/plugins/subagent-chain)
 node bin/subagent-chain.js install --target claude        # Claude Code (~/.claude/commands & ~/.claude/skills)
 node bin/subagent-chain.js install --target agents        # Cross-runtime (~/.agents/skills)
