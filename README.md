@@ -22,11 +22,20 @@ Inspired by modular agent skill systems, `subagent-chain` gives AI coding and re
 
 ---
 
-## Live CLI Preview
+## Live Previews
 
-<p align="center">
-  <img src="assets/demo.gif" alt="Subagent Chain CLI Demo" width="840" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Offline CLI Validators &amp; Tests</strong><br/>
+      <img src="assets/demo.gif" alt="Subagent Chain CLI Demo" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Parallel Worktree Wave Execution</strong><br/>
+      <img src="assets/worktree-flow.gif" alt="Subagent Chain Worktree Flow" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -53,7 +62,7 @@ flowchart TD
     C -->|"Score 2-5"| E["adaptive-agent-scaling"]
     S["/scale-agents (mid-flight)"] -.-> E
     E --> F["orchestration-patterns / model-routing-and-cost / context-management"]
-    E --> G["task-decomposition -> file-ownership-and-conflicts"]
+    E --> G["task-decomposition -> file-ownership-and-conflicts -> worktree-isolation"]
     F --> H["writing-agent-briefs"]
     G --> H
     H --> I["dispatching-parallel-agents"]

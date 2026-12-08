@@ -22,11 +22,20 @@ Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodl
 
 ---
 
-## Canlı CLI Önizlemesi
+## Canlı Önizlemeler
 
-<p align="center">
-  <img src="assets/demo.gif" alt="Subagent Chain CLI Demosu" width="840" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Çevrimdışı CLI Doğrulama ve Testler</strong><br/>
+      <img src="assets/demo.gif" alt="Subagent Chain CLI Demosu" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Paralel Worktree Dalga Akışı</strong><br/>
+      <img src="assets/worktree-flow.gif" alt="Subagent Chain Worktree Akışı" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -53,7 +62,7 @@ flowchart TD
     C -->|"Puan 2-5"| E["adaptive-agent-scaling"]
     S["/scale-agents (iş sırasında)"] -.-> E
     E --> F["orchestration-patterns / model-routing-and-cost / context-management"]
-    E --> G["task-decomposition -> file-ownership-and-conflicts"]
+    E --> G["task-decomposition -> file-ownership-and-conflicts -> worktree-isolation"]
     F --> H["writing-agent-briefs"]
     G --> H
     H --> I["dispatching-parallel-agents"]
