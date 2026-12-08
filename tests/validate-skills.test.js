@@ -26,10 +26,10 @@ afterEach(() => {
 });
 
 describe('validate-skills', () => {
-  it('validates all 18 repository skills with zero errors', () => {
+  it('validates all 19 repository skills with zero errors', () => {
     const report = validateSkillsDirectory('skills');
     expect(report.valid).toBe(true);
-    expect(report.totalSkills).toBe(18);
+    expect(report.totalSkills).toBe(19);
     expect(report.totalErrors).toBe(0);
   });
 

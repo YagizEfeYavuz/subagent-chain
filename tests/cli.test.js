@@ -72,10 +72,10 @@ describe('subagent-chain CLI', () => {
     expect(second.skipped).toHaveLength(2);
   });
 
-  it('lists all 18 skills and 8 slash commands', () => {
+  it('lists all 19 skills and 9 slash commands', () => {
     const assets = listAssets();
-    expect(assets.skills).toHaveLength(18);
-    expect(assets.commands).toHaveLength(8);
+    expect(assets.skills).toHaveLength(19);
+    expect(assets.commands).toHaveLength(9);
     expect(assets.commands.some((c) => c.command === '/scoreandopensubagents')).toBe(true);
   });
 

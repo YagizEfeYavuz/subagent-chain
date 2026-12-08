@@ -5,7 +5,7 @@
 [![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
 [![npm sürümü](https://img.shields.io/npm/v/subagent-chain.svg)](https://www.npmjs.com/package/subagent-chain)
 [![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
-[![Skills](https://img.shields.io/badge/Skill-18%20Ba%C4%9Fl%C4%B1-7c3aed.svg)](#skill-listesi-18-ba%C4%9Flant%C4%B1l%C4%B1-skill)
+[![Skills](https://img.shields.io/badge/Skill-19%20Ba%C4%9Fl%C4%B1-7c3aed.svg)](#skill-listesi-19-ba%C4%9Flant%C4%B1l%C4%B1-skill)
 [![Commands](https://img.shields.io/badge/Komut-8%20Slash-0f766e.svg)](#operasyonel-komutlar)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
@@ -18,7 +18,7 @@
   </a>
 </p>
 
-Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **18 skill**, **8 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
+Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **19 skill**, **9 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
 
 ---
 
@@ -113,7 +113,7 @@ subagent-chain init /proje/yolu
 `recommend-agent-count.js` (`subagent-chain scale`) geçerli dizindeki `.subagent-chain.json` dosyasını (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`) otomatik okur; komut satırı bayrakları her zaman proje varsayılanlarını ezer.
 
 Diğer yararlı CLI komutları:
-- `subagent-chain list` — 18 skill ve 8 slash komutunu listeler
+- `subagent-chain list` — 19 skill ve 9 slash komutunu listeler
 - `subagent-chain doctor` — Node.js sürümü, skill grafiği ve yerel AI kurulumlarını denetler
 - `subagent-chain uninstall --target all` — Kurulu eklenti/komut/skill dosyalarını temizler
 
@@ -150,7 +150,7 @@ Diğer yararlı CLI komutları:
 
 ---
 
-## Skill Listesi (18 Bağlantılı Skill)
+## Skill Listesi (19 Bağlantılı Skill)
 
 | # | Skill | Görevi |
 |---|---|---|
@@ -172,6 +172,7 @@ Diğer yararlı CLI komutları:
 | 16 | [orchestration-patterns](skills/orchestration-patterns/SKILL.md) | Orchestrator-worker, pipeline, debate/ensemble ve map-reduce kalıplarını seçer |
 | 17 | [debugging-agent-systems](skills/debugging-agent-systems/SKILL.md) | Yapılandırılmış JSON logları inceleyerek hata, yeniden deneme ve token darboğazlarını bulur |
 | 18 | [writing-skills](skills/writing-skills/SKILL.md) | Skill'siz ve skill'li karşılaştırmalı testle yeni skill geliştirme rehberi |
+| 19 | [worktree-isolation](skills/worktree-isolation/SKILL.md) | Eşzamanlı yazıcı ajanları ayrı `git worktree` ve branch'lerde izole eder |
 
 ---
 

@@ -269,7 +269,7 @@ Setup & Diagnostics:
                                   Install skills and slash commands for your local AI runtime
   uninstall [--target antigravity|claude|agents|all] [--dry-run]
                                   Remove installed subagent-chain skills and commands
-  list [--json]                   List all 18 skills and 8 slash commands
+  list [--json]                   List all 19 skills and 9 slash commands
   doctor [--json]                 Verify Node version, skills integrity, and local installs
   --version                       Print CLI version`);
     return 0;

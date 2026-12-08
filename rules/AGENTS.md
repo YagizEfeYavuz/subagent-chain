@@ -10,5 +10,6 @@ When the user explicitly invokes any of the following slash commands in chat, im
 - `/review-agents` -> `commands/review-agents.md`
 - `/debug-agents` -> `commands/debug-agents.md`
 - `/scale-agents` -> `commands/scale-agents.md`
+- `/isolate-worktrees` -> `commands/isolate-worktrees.md`
 
 For any multi-subagent orchestration request, start from `skills/using-subagent-chain/SKILL.md`.

@@ -56,5 +56,6 @@ description: Use when assigning files to concurrent subagents, detecting write-w
 
 ## Next skill
 
+- Isolate concurrent writers in git worktrees: [worktree-isolation](../worktree-isolation/SKILL.md)
 - Author conflict-free briefs: [writing-agent-briefs](../writing-agent-briefs/SKILL.md)
 - If `conflict_cap` reduced your concurrency below plan: [adaptive-agent-scaling](../adaptive-agent-scaling/SKILL.md)

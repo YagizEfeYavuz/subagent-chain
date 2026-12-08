@@ -45,6 +45,8 @@ description: Use when starting any multi-step task, coordinating subagents, or d
           |                    [file-ownership-and-conflicts]
           +------------->---------------+
                                         |
+                               [worktree-isolation] (if parallel writes/builds)
+                                        |
                                [writing-agent-briefs]
                                         |
                 +-----------------------+-----------------------+
@@ -78,6 +80,7 @@ description: Use when starting any multi-step task, coordinating subagents, or d
 | Context | `context-management` | Prevent context bloat and token waste |
 | Planning | `task-decomposition` | Build an atomic dependency graph (DAG) |
 | Safety | `file-ownership-and-conflicts` | Enforce exclusive write ownership per wave |
+| Isolation | `worktree-isolation` | Isolate concurrent writers in dedicated git worktrees |
 | Briefing | `writing-agent-briefs` | Write self-contained briefs with verification gates |
 | Execution | `dispatching-parallel-agents` | Launch and monitor concurrent wave workers |
 | Code Build | `subagent-driven-development` | Implement plus mandatory two-stage review |

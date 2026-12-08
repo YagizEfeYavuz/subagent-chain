@@ -5,7 +5,7 @@
 [![CI](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml/badge.svg)](https://github.com/YagizEfeYavuz/subagent-chain/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/subagent-chain.svg)](https://www.npmjs.com/package/subagent-chain)
 [![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
-[![Skills](https://img.shields.io/badge/Skills-18%20Linked-7c3aed.svg)](#skill-directory-18-interconnected-skills)
+[![Skills](https://img.shields.io/badge/Skills-19%20Linked-7c3aed.svg)](#skill-directory-19-interconnected-skills)
 [![Commands](https://img.shields.io/badge/Commands-8%20Slash-0f766e.svg)](#operational-commands)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
@@ -18,7 +18,7 @@
   </a>
 </p>
 
-Inspired by modular agent skill systems, `subagent-chain` gives AI coding and research agents a disciplined, composable playbook: **18 single-purpose skills** that link directly to the next step, **8 operational commands**, **5 role brief templates**, and **7 zero-network Node.js CLI validators**.
+Inspired by modular agent skill systems, `subagent-chain` gives AI coding and research agents a disciplined, composable playbook: **19 single-purpose skills** that link directly to the next step, **9 operational commands**, **5 role brief templates**, and **7 zero-network Node.js CLI validators**.
 
 ---
 
@@ -113,7 +113,7 @@ subagent-chain init /path/to/your-project
 `recommend-agent-count.js` (`subagent-chain scale`) automatically reads `.subagent-chain.json` in the current directory for default caps (`max_agents`, `max_depth`, `token_budget`, `max_cost`, `model_limit`), while explicit CLI flags always override project defaults.
 
 Other useful CLI helpers:
-- `subagent-chain list` — Print all 18 skills and 8 slash commands
+- `subagent-chain list` — Print all 19 skills and 9 slash commands
 - `subagent-chain doctor` — Verify Node.js version, skill graph integrity, and local runtime installs
 - `subagent-chain uninstall --target all` — Cleanly remove installed plugin/commands/skills
 
@@ -150,7 +150,7 @@ Other useful CLI helpers:
 
 ---
 
-## Skill Directory (18 Interconnected Skills)
+## Skill Directory (19 Interconnected Skills)
 
 | # | Skill | Purpose |
 |---|---|---|
@@ -172,6 +172,7 @@ Other useful CLI helpers:
 | 16 | [orchestration-patterns](skills/orchestration-patterns/SKILL.md) | Choose between orchestrator-worker, pipeline, debate/ensemble, and map-reduce |
 | 17 | [debugging-agent-systems](skills/debugging-agent-systems/SKILL.md) | Inspect structured JSON run logs to diagnose retries, stalls, and token spikes |
 | 18 | [writing-skills](skills/writing-skills/SKILL.md) | Author new skills using baseline vs. with-skill comparative testing |
+| 19 | [worktree-isolation](skills/worktree-isolation/SKILL.md) | Isolate concurrent writers in dedicated `git worktree` workspaces and branches |
 
 ---
 
