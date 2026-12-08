@@ -6,7 +6,7 @@
 [![npm sürümü](https://img.shields.io/npm/v/subagent-chain.svg)](https://www.npmjs.com/package/subagent-chain)
 [![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
 [![Skills](https://img.shields.io/badge/Skill-19%20Ba%C4%9Fl%C4%B1-7c3aed.svg)](#skill-listesi-19-ba%C4%9Flant%C4%B1l%C4%B1-skill)
-[![Commands](https://img.shields.io/badge/Komut-8%20Slash-0f766e.svg)](#operasyonel-komutlar)
+[![Commands](https://img.shields.io/badge/Komut-9%20Slash-0f766e.svg)](#operasyonel-komutlar)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
@@ -188,6 +188,7 @@ Diğer yararlı CLI komutları:
 | `/scoreandopensubagents` | [commands/scoreandopensubagents.md](commands/scoreandopensubagents.md) | Tek adımda akış: görevi puanla (1-5), güvenli ajan sayısını hesapla, çakışmaları kontrol et ve subagent'ları başlat |
 | `/checkandmerge` | [commands/checkandmerge.md](commands/checkandmerge.md) | Tek adımda birleştirme: kanıt kontrolü, iki aşamalı inceleme, merge ve final doğrulama |
 | `/debugandrecover` | [commands/debugandrecover.md](commands/debugandrecover.md) | Tek adımda hata kurtarma: JSON log analizi, anomali tespiti ve 3 aşamalı kurtarma |
+| `/isolate-worktrees` | [commands/isolate-worktrees.md](commands/isolate-worktrees.md) | Paralel yazıcı ajanlar için izole `git worktree` alanları oluşturur ve temizler |
 
 ---
 

@@ -139,7 +139,7 @@
       "hero.pill1": "v1.0.0 · MIT Lisansı",
       "hero.pill2": "Node.js 18+ · çevrimdışı CLI",
       "hero.h1": "Çoklu ajan CLI araç takımı",
-      "hero.lead": "Görevleri puanlayan, dosya sahipliğini koruyan ve taze test kanıtı isteyen 18 bağlı skill, 8 komut ve 7 çevrimdışı doğrulayıcı.",
+      "hero.lead": "Görevleri puanlayan, dosya sahipliğini koruyan ve taze test kanıtı isteyen 19 bağlı skill, 9 komut ve 7 çevrimdışı doğrulayıcı.",
       "hero.cta1": "CLI'yi Kur",
       "hero.cta2": "GitHub reposunu gör",
       "hero.winBar": "subagent-chain · Dalga 1",

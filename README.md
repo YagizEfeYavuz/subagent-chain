@@ -6,7 +6,7 @@
 [![npm version](https://img.shields.io/npm/v/subagent-chain.svg)](https://www.npmjs.com/package/subagent-chain)
 [![Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-2563eb.svg)](https://yagizefeyavuz.github.io/subagent-chain/)
 [![Skills](https://img.shields.io/badge/Skills-19%20Linked-7c3aed.svg)](#skill-directory-19-interconnected-skills)
-[![Commands](https://img.shields.io/badge/Commands-8%20Slash-0f766e.svg)](#operational-commands)
+[![Commands](https://img.shields.io/badge/Commands-9%20Slash-0f766e.svg)](#operational-commands)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
 
@@ -188,6 +188,7 @@ Other useful CLI helpers:
 | `/scoreandopensubagents` | [commands/scoreandopensubagents.md](commands/scoreandopensubagents.md) | One-shot flow: score task (1-5), calculate safe agent count, check conflicts, and open subagents |
 | `/checkandmerge` | [commands/checkandmerge.md](commands/checkandmerge.md) | One-shot integration: verify handoff evidence, run two-stage review, merge results, and verify fresh checks |
 | `/debugandrecover` | [commands/debugandrecover.md](commands/debugandrecover.md) | One-shot recovery: analyze JSON logs, isolate anomalies, and execute the 3-strike ladder |
+| `/isolate-worktrees` | [commands/isolate-worktrees.md](commands/isolate-worktrees.md) | Provision and clean up isolated `git worktree` workspaces for parallel writers |
 
 ---
 
