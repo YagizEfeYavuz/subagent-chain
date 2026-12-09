@@ -15,6 +15,7 @@ const pkgJson = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json
 export const SCRIPT_COMMANDS = {
   estimate: 'scripts/estimate-complexity.js',
   scale: 'scripts/recommend-agent-count.js',
+  'plan-waves': 'scripts/plan-waves.js',
   'validate-brief': 'scripts/validate-brief.js',
   'check-conflicts': 'scripts/check-conflicts.js',
   'analyze-logs': 'scripts/analyze-logs.js',
@@ -257,6 +258,7 @@ Usage:
 Orchestration Commands:
   estimate <task-spec.json>       Score task complexity (1-5 across 6 dimensions)
   scale [config.json | flags]     Recommend subagent count, caps, and wave plan
+  plan-waves <tasks-dag.json>     Auto-schedule conflict-free waves from a task DAG
   validate-brief <brief.md|json>  Validate a subagent brief before dispatch
   check-conflicts <plan.json>     Detect write-write overlaps and write-read hazards
   analyze-logs <logs.json|jsonl>  Analyze structured JSON agent execution logs

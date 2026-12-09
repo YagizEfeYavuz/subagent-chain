@@ -18,7 +18,7 @@
   </a>
 </p>
 
-Inspired by modular agent skill systems, `subagent-chain` gives AI coding and research agents a disciplined, composable playbook: **19 single-purpose skills** that link directly to the next step, **9 operational commands**, **5 role brief templates**, and **7 zero-network Node.js CLI validators**.
+Inspired by modular agent skill systems, `subagent-chain` gives AI coding and research agents a disciplined, composable playbook: **19 single-purpose skills** that link directly to the next step, **9 operational commands**, **5 role brief templates**, and **8 zero-network Node.js CLI tools**.
 
 ---
 
@@ -141,8 +141,9 @@ Other useful CLI helpers:
    # Output: Score 4, 7 independent subtask(s), cap 8 — launching 7 agent(s).
    ```
 
-3. **Check file ownership conflicts before dispatching:**
+3. **Auto-schedule conflict-free waves and check ownership before dispatching:**
    ```bash
+   npm run plan-waves -- examples/02-multi-module-refactor/ownership-plan.json
    npm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json
    ```
 
@@ -151,10 +152,12 @@ Other useful CLI helpers:
    npm run validate -- examples/02-multi-module-refactor/brief-coder.md
    ```
 
-5. **Analyze JSON execution logs or merge verified handoffs:**
+5. **Analyze JSON execution logs or merge verified handoffs (with write-scope enforcement):**
    ```bash
    npm run analyze -- examples/04-dynamic-scaling-3-to-8/agent-logs.json
    npm run merge -- examples/01-parallel-research/results.json
+   # With ownership plan scope check:
+   # node scripts/merge-results.js <results.json> --plan <ownership-plan.json>
    ```
 
 ---

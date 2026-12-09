@@ -51,4 +51,55 @@ describe('merge-results', () => {
     expect(report.errors.some((e) => e.includes('File modification conflict on "src/router.js"'))).toBe(true);
     expect(report.findings).toHaveLength(1);
   });
+
+  it('blocks merge when modifiedFiles exceed declared writeFiles in ownershipPlan', () => {
+    const ownershipPlan = {
+      tasks: [
+        { id: 'T1', agent: 'coder-auth', wave: 1, writeFiles: ['src/auth/'], readFiles: [] },
+        { id: 'T2', agent: 'coder-billing', wave: 1, writeFiles: ['src/billing/*.ts'], readFiles: [] }
+      ]
+    };
+
+    const passing = mergeResults(
+      [
+        {
+          agent: 'coder-auth',
+          task: 'T1',
+          status: 'completed',
+          summary: 'Updated auth module.',
+          modifiedFiles: ['src/auth/jwt.js'],
+          evidence: { command: 'npm test', exitCode: 0, summary: '2 passed' }
+        },
+        {
+          agent: 'coder-billing',
+          task: 'T2',
+          status: 'completed',
+          summary: 'Updated billing service.',
+          modifiedFiles: ['src/billing/charge.ts'],
+          evidence: { command: 'npm test', exitCode: 0, summary: '2 passed' }
+        }
+      ],
+      { ownershipPlan }
+    );
+    expect(passing.merged).toBe(true);
+    expect(passing.outOfScopeWrites).toEqual([]);
+
+    const failing = mergeResults(
+      [
+        {
+          agent: 'coder-auth',
+          task: 'T1',
+          status: 'completed',
+          summary: 'Also touched shared package.json.',
+          modifiedFiles: ['src/auth/jwt.js', 'package.json'],
+          evidence: { command: 'npm test', exitCode: 0, summary: '2 passed' }
+        }
+      ],
+      { ownershipPlan }
+    );
+    expect(failing.merged).toBe(false);
+    expect(failing.outOfScopeWrites).toHaveLength(1);
+    expect(failing.outOfScopeWrites[0].file).toBe('package.json');
+    expect(failing.errors.some((e) => e.includes('Out-of-scope write'))).toBe(true);
+  });
 });

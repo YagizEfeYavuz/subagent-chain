@@ -8,9 +8,9 @@ One-shot integration command: verify subagent handoff evidence, run mandatory tw
 2. **Run Two-Stage Review (for code changes):** Follow `skills/subagent-driven-development/SKILL.md`:
    - **Stage 1 (Spec Compliance):** Fresh `strong`-tier reviewer checks every spec requirement and owned-file boundary. Fix gaps before Stage 2.
    - **Stage 2 (Code Quality):** Fresh `strong`-tier reviewer audits bugs, edge cases, error handling, and tests.
-3. **Merge Verified Outputs:** Follow `skills/result-merging/SKILL.md` and run:
+3. **Merge Verified Outputs (with write-scope enforcement):** Follow `skills/result-merging/SKILL.md` and run:
    ```bash
-   node scripts/merge-results.js <results-bundle.json>
+   node scripts/merge-results.js <results-bundle.json> --plan <ownership-plan.json>
    ```
-   Require `exit 0` (zero missing evidence, zero file conflicts, zero failed tasks).
+   Require `exit 0` (zero missing evidence, zero out-of-scope writes, zero file conflicts, zero failed tasks).
 4. **Final Proof:** Follow `skills/verification-before-completion/SKILL.md`. Run the full post-merge test/build command fresh and report exact observed output before declaring completion.

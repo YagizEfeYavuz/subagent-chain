@@ -15,8 +15,9 @@ One-shot orchestration command: score the current task (1-5), calculate the safe
    ```
    - **Score 1 or 0 independent subtasks:** Launch `0` subagents; execute directly as the orchestrator and verify via `skills/verification-before-completion/SKILL.md`.
    - **Score 2-5:** Announce count and rationale in ONE message (e.g., `"Score 4, 7 independent subtasks, cap 8 — launching 7 agents."`).
-4. **Decompose & Enforce Ownership:** Follow `skills/task-decomposition/SKILL.md` and `skills/file-ownership-and-conflicts/SKILL.md`, then verify `exit 0`:
+4. **Decompose, auto-schedule waves & enforce ownership:** Follow `skills/task-decomposition/SKILL.md` and `skills/file-ownership-and-conflicts/SKILL.md`, then verify `exit 0`:
    ```bash
+   node scripts/plan-waves.js <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
    node scripts/check-conflicts.js <ownership-plan.json>
    ```
 5. **Write & Validate Briefs:** Follow `skills/writing-agent-briefs/SKILL.md` (with `strong`/`medium`/`fast` tiers from `skills/model-routing-and-cost/SKILL.md`) and verify `exit 0` for every worker brief:

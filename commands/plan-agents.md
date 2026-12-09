@@ -15,8 +15,9 @@ Plan a multi-subagent workflow from a user request before launching any worker.
    node scripts/recommend-agent-count.js --score <1-5> --subtasks <N> --max-agents <cap> --conflict-cap <cap> --budget-cap <cap> --model-limit <cap>
    ```
 4. **Select topology & tiers:** Load `skills/orchestration-patterns/SKILL.md` and `skills/model-routing-and-cost/SKILL.md` (`strong`, `medium`, `fast` tiers only).
-5. **Decompose & check ownership:** Load `skills/task-decomposition/SKILL.md` and `skills/file-ownership-and-conflicts/SKILL.md`, then run:
+5. **Decompose, auto-schedule waves & check ownership:** Load `skills/task-decomposition/SKILL.md` and `skills/file-ownership-and-conflicts/SKILL.md`, then run:
    ```bash
+   node scripts/plan-waves.js <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
    node scripts/check-conflicts.js <ownership-plan.json>
    ```
 

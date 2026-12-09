@@ -18,7 +18,7 @@
   </a>
 </p>
 
-Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **19 skill**, **9 operasyonel komut**, **5 rol brief şablonu** ve **7 ağ çağrısız Node.js CLI doğrulama aracı**.
+Modüler ajan skill sistemlerinden ilham alan `subagent-chain`, yapay zekâ kodlama ve araştırma ajanlarına disiplinli ve birleştirilebilir bir çalışma rehberi sunar: her biri tek bir işi iyi yapan ve zincirde bir sonrakini işaret eden **19 skill**, **9 operasyonel komut**, **5 rol brief şablonu** ve **8 ağ çağrısız Node.js CLI aracı**.
 
 ---
 
@@ -141,8 +141,9 @@ Diğer yararlı CLI komutları:
    # Çıktı: Score 4, 7 independent subtask(s), cap 8 — launching 7 agent(s).
    ```
 
-3. **Dağıtımdan önce dosya çakışmalarını kontrol edin:**
+3. **Çakışmasız dalgaları otomatik planlayın ve dosya çakışmalarını kontrol edin:**
    ```bash
+   npm run plan-waves -- examples/02-multi-module-refactor/ownership-plan.json
    npm run check-conflicts -- examples/02-multi-module-refactor/ownership-plan.json
    ```
 
@@ -151,10 +152,12 @@ Diğer yararlı CLI komutları:
    npm run validate -- examples/02-multi-module-refactor/brief-coder.md
    ```
 
-5. **JSON yürütme loglarını analiz edin veya doğrulanmış çıktıları birleştirin:**
+5. **JSON yürütme loglarını analiz edin veya doğrulanmış çıktıları (kapsam denetimiyle) birleştirin:**
    ```bash
    npm run analyze -- examples/04-dynamic-scaling-3-to-8/agent-logs.json
    npm run merge -- examples/01-parallel-research/results.json
+   # Dosya sahipliği planıyla kapsam dışı yazma denetimi:
+   # node scripts/merge-results.js <results.json> --plan <ownership-plan.json>
    ```
 
 ---

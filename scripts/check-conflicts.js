@@ -30,13 +30,73 @@ const ownershipSchema = {
 
 const validateOwnership = ajv.compile(ownershipSchema);
 
-function normalizePattern(p) {
+function normalizePath(p) {
   return p
     .replace(/\\/g, '/')
     .replace(/^\.\//, '')
-    .replace(/\/\*\*$/, '/')
-    .replace(/\/\*$/, '/')
-    .replace(/\/+$/, (match, offset, str) => (str.length > 1 ? '/' : match));
+    .replace(/\/+/g, '/');
+}
+
+function normalizePattern(p) {
+  const norm = normalizePath(p);
+  if (norm === '/') return '/';
+  if (norm.endsWith('/')) return `${norm}**`;
+  return norm;
+}
+
+function globToRegex(pattern) {
+  const norm = normalizePattern(pattern);
+  let regexStr = '^';
+  let i = 0;
+  while (i < norm.length) {
+    const ch = norm[i];
+    if (ch === '*' && norm[i + 1] === '*') {
+      if (norm[i + 2] === '/') {
+        regexStr += '(?:.*/)?';
+        i += 3;
+      } else {
+        regexStr += '.*';
+        i += 2;
+      }
+    } else if (ch === '*') {
+      regexStr += '[^/]*';
+      i += 1;
+    } else if (ch === '?') {
+      regexStr += '[^/]';
+      i += 1;
+    } else {
+      regexStr += ch.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+      i += 1;
+    }
+  }
+  regexStr += '$';
+  return new RegExp(regexStr);
+}
+
+/**
+ * Checks whether a concrete file path falls within any allowed writeFiles pattern.
+ */
+export function isPathAllowed(filePath, allowedPatterns = []) {
+  const target = normalizePath(filePath).replace(/\/+$/, '');
+  for (const rawPattern of allowedPatterns || []) {
+    const normPattern = normalizePattern(rawPattern);
+    if (normPattern.endsWith('/**')) {
+      const prefix = normPattern.slice(0, -3);
+      if (target === prefix || target.startsWith(`${prefix}/`)) return true;
+    }
+    if (globToRegex(normPattern).test(target)) return true;
+  }
+  return false;
+}
+
+function hasWildcard(pattern) {
+  return /[*?]/.test(pattern);
+}
+
+function staticPrefix(pattern) {
+  const norm = normalizePattern(pattern);
+  const idx = norm.search(/[*?]/);
+  return idx === -1 ? norm : norm.slice(0, idx);
 }
 
 export function pathsOverlap(rawA, rawB) {
@@ -44,11 +104,15 @@ export function pathsOverlap(rawA, rawB) {
   const b = normalizePattern(rawB);
   if (a === b) return true;
 
-  const aIsDir = a.endsWith('/');
-  const bIsDir = b.endsWith('/');
+  if (!hasWildcard(a) && isPathAllowed(a, [b])) return true;
+  if (!hasWildcard(b) && isPathAllowed(b, [a])) return true;
 
-  if (aIsDir && (b.startsWith(a) || b + '/' === a)) return true;
-  if (bIsDir && (a.startsWith(b) || a + '/' === b)) return true;
+  if (hasWildcard(a) && hasWildcard(b)) {
+    const prefA = staticPrefix(a);
+    const prefB = staticPrefix(b);
+    if (prefA === '' || prefB === '') return true;
+    if (prefA.startsWith(prefB) || prefB.startsWith(prefA)) return true;
+  }
 
   return false;
 }

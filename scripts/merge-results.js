@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
+import { isPathAllowed } from './check-conflicts.js';
 
 const ajv = new Ajv({ allErrors: true });
 
@@ -32,12 +33,28 @@ const handoffSchema = {
 
 const validateHandoff = ajv.compile(handoffSchema);
 
-export function mergeResults(handoffs) {
+function buildOwnershipLookup(ownershipPlan) {
+  if (!ownershipPlan || typeof ownershipPlan !== 'object' || !Array.isArray(ownershipPlan.tasks)) {
+    throw new Error('Invalid ownership plan: expected { "tasks": [{ "id", "agent", "writeFiles" }] }.');
+  }
+  const byTaskId = new Map();
+  for (const t of ownershipPlan.tasks) {
+    if (!t || typeof t.id !== 'string' || !t.id.trim()) {
+      throw new Error('Invalid ownership plan task: each task requires a non-empty string "id".');
+    }
+    byTaskId.set(t.id, t);
+  }
+  return byTaskId;
+}
+
+export function mergeResults(handoffs, options = {}) {
   if (!Array.isArray(handoffs) || handoffs.length === 0) {
     throw new Error('Results input must be a non-empty array of subagent handoff objects.');
   }
 
+  const ownershipLookup = options.ownershipPlan ? buildOwnershipLookup(options.ownershipPlan) : null;
   const errors = [];
+  const outOfScopeWrites = [];
   const fileOwners = new Map();
   const artifacts = new Set();
   const findings = [];
@@ -65,7 +82,26 @@ export function mergeResults(handoffs) {
       }
     }
 
+    let declaredTask = null;
+    if (ownershipLookup) {
+      declaredTask = ownershipLookup.get(h.task) || null;
+      if (!declaredTask) {
+        errors.push(`Task "${h.task}" (${h.agent}) is not declared in ownership plan; cannot verify write scope.`);
+      } else if (declaredTask.agent && declaredTask.agent !== h.agent) {
+        errors.push(`Ownership agent mismatch for "${h.task}": expected "${declaredTask.agent}", got "${h.agent}".`);
+      }
+    }
+
     for (const file of h.modifiedFiles || []) {
+      if (declaredTask) {
+        const allowedWriteFiles = declaredTask.writeFiles || [];
+        if (!isPathAllowed(file, allowedWriteFiles)) {
+          const detail = { task: h.task, agent: h.agent, file, allowedWriteFiles };
+          outOfScopeWrites.push(detail);
+          errors.push(`Out-of-scope write by ${h.agent} (${h.task}): "${file}" is not allowed by writeFiles [${allowedWriteFiles.join(', ')}].`);
+        }
+      }
+
       const prev = fileOwners.get(file);
       if (prev && prev.agent !== h.agent) {
         errors.push(`File modification conflict on "${file}" between ${prev.agent} (${prev.task}) and ${h.agent} (${h.task}).`);
@@ -104,12 +140,13 @@ export function mergeResults(handoffs) {
     artifacts: [...artifacts].sort(),
     findings,
     openRisks,
+    outOfScopeWrites,
     tasks,
     errors
   };
 }
 
-export function mergeResultsFile(inputPath) {
+export function mergeResultsFile(inputPath, options = {}) {
   const resolved = path.resolve(inputPath);
   if (!fs.existsSync(resolved)) {
     throw new Error(`Results file or directory not found: ${resolved}.`);
@@ -135,14 +172,27 @@ export function mergeResultsFile(inputPath) {
     handoffs = Array.isArray(parsed) ? parsed : parsed.results;
   }
 
-  return mergeResults(handoffs);
+  let ownershipPlan = options.ownershipPlan || null;
+  if (!ownershipPlan && options.planPath) {
+    const planResolved = path.resolve(options.planPath);
+    if (!fs.existsSync(planResolved)) {
+      throw new Error(`Ownership plan file not found: ${planResolved}.`);
+    }
+    try {
+      ownershipPlan = JSON.parse(fs.readFileSync(planResolved, 'utf8'));
+    } catch (err) {
+      throw new Error(`Invalid JSON in ownership plan ${planResolved}: ${err.message}`);
+    }
+  }
+
+  return mergeResults(handoffs, { ...options, ownershipPlan });
 }
 
 function printUsage() {
-  console.log(`Usage: node scripts/merge-results.js <results.json|results-dir/> [--out <merged.json>] [--json]
+  console.log(`Usage: node scripts/merge-results.js <results.json|results-dir/> [--plan <ownership-plan.json>] [--out <merged.json>] [--json]
 
 Merges verified subagent handoffs, enforces fresh verification evidence on every completed task,
-detects conflicting file modifications, and deduplicates findings.`);
+rejects out-of-scope writes when --plan is provided, detects conflicting file modifications, and deduplicates findings.`);
 }
 
 function isDirectRun(metaUrl) {
@@ -160,7 +210,18 @@ if (isDirectRun(import.meta.url)) {
   const jsonOutput = args.includes('--json');
   const outIdx = args.indexOf('--out');
   const outPath = outIdx !== -1 ? args[outIdx + 1] : null;
-  const inputArg = args.find((a, i) => !a.startsWith('-') && (outIdx === -1 || i !== outIdx + 1));
+  const planIdx = args.indexOf('--plan') !== -1 ? args.indexOf('--plan') : args.indexOf('--ownership');
+  const planPath = planIdx !== -1 ? args[planIdx + 1] : null;
+  if (outIdx !== -1 && !outPath) {
+    console.error('Error: Missing value for --out.');
+    process.exit(1);
+  }
+  if (planIdx !== -1 && !planPath) {
+    console.error('Error: Missing value for --plan.');
+    process.exit(1);
+  }
+  const skipIndices = new Set([outIdx + 1, planIdx + 1].filter((idx) => idx > 0));
+  const inputArg = args.find((a, i) => !a.startsWith('-') && !skipIndices.has(i));
 
   if (!inputArg) {
     console.error('Error: Missing results JSON path or directory. Run with --help for usage.');
@@ -168,7 +229,7 @@ if (isDirectRun(import.meta.url)) {
   }
 
   try {
-    const report = mergeResultsFile(inputArg);
+    const report = mergeResultsFile(inputArg, { planPath });
     if (outPath && report.merged) {
       fs.writeFileSync(path.resolve(outPath), JSON.stringify(report, null, 2) + '\n', 'utf8');
     }

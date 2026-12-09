@@ -20,12 +20,13 @@ description: Use when combining verified outputs, diffs, or research findings fr
 ## Steps
 
 1. **Collect all verified handoffs** from the completed wave into a single JSON array (or directory of JSON handoff files).
-2. **Run the merge CLI:**
+2. **Run the merge CLI (with ownership enforcement):**
    ```bash
-   node scripts/merge-results.js <results-bundle.json>
+   node scripts/merge-results.js <results-bundle.json> --plan <ownership-plan.json>
    ```
    The script MUST exit `0`. It fails automatically if:
    - Any `completed` task lacks verification evidence (`exitCode === 0`).
+   - Any `modifiedFiles` entry falls outside the task's declared `writeFiles` in `<ownership-plan.json>`.
    - Two different agents modified the exact same file.
    - Any task in the bundle has `status: "failed"`.
 3. **Reconcile semantic contradictions.** Even when file paths do not collide, inspect merged `findings`, shared interfaces, and `openRisks` for logical disagreements (e.g., Worker A assumes UTC timestamps while Worker B assumes epoch seconds).

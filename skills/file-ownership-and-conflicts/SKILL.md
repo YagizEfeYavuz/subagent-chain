@@ -27,7 +27,10 @@ description: Use when assigning files to concurrent subagents, detecting write-w
 
 ## Steps
 
-1. **List ownership per task.** Create or update the wave ownership JSON:
+1. **List ownership per task (or generate waves automatically).** Create the wave ownership JSON manually, or generate it directly from your task DAG via:
+   ```bash
+   node scripts/plan-waves.js <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
+   ```
    ```json
    {
      "tasks": [

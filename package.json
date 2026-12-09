@@ -54,6 +54,7 @@
     "test": "vitest run",
     "validate": "node scripts/validate-brief.js",
     "check-conflicts": "node scripts/check-conflicts.js",
+    "plan-waves": "node scripts/plan-waves.js",
     "analyze": "node scripts/analyze-logs.js",
     "merge": "node scripts/merge-results.js",
     "estimate": "node scripts/estimate-complexity.js",

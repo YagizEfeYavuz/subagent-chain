@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkConflicts, checkConflictsFile, pathsOverlap } from '../scripts/check-conflicts.js';
+import { checkConflicts, checkConflictsFile, isPathAllowed, pathsOverlap } from '../scripts/check-conflicts.js';
 
 describe('check-conflicts', () => {
   it('passes cleanly on conflict-free multi-wave ownership plan', () => {
@@ -38,8 +38,12 @@ describe('check-conflicts', () => {
     expect(report.writeReadHazards[0].reader.task).toBe('T2');
   });
 
-  it('correctly evaluates directory glob overlaps', () => {
+  it('correctly evaluates directory and wildcard glob overlaps and containment', () => {
     expect(pathsOverlap('src/auth/**', 'src/auth/login.js')).toBe(true);
     expect(pathsOverlap('src/auth/', 'src/auth-admin/index.js')).toBe(false);
+    expect(pathsOverlap('src/**/*.ts', 'src/auth/jwt.ts')).toBe(true);
+    expect(pathsOverlap('src/auth/*.js', 'src/auth/jwt.ts')).toBe(false);
+    expect(isPathAllowed('src/auth/jwt.ts', ['src/**/*.ts'])).toBe(true);
+    expect(isPathAllowed('src/billing/invoice.ts', ['src/auth/'])).toBe(false);
   });
 });

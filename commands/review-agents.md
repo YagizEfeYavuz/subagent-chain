@@ -14,8 +14,8 @@ Load `skills/subagent-driven-development/SKILL.md` and `skills/verification-befo
 3. **Stage 2 — Code Quality Review (`strong` tier, after Stage 1 passes):**
    - Audit edge cases, error handling, test quality, and security hygiene.
    - Fix all `BLOCKER` and `MAJOR` findings and re-run tests.
-4. **Merge & verify:** Run:
+4. **Merge & verify (with write-scope enforcement):** Run:
    ```bash
-   node scripts/merge-results.js <results-bundle.json>
+   node scripts/merge-results.js <results-bundle.json> --plan <ownership-plan.json>
    ```
    Then run full integration tests and report fresh verification output.

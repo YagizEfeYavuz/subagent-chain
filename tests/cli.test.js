@@ -100,6 +100,70 @@ describe('subagent-chain CLI', () => {
 
     const versionOut = execFileSync(process.execPath, [cliBin, '--version'], { encoding: 'utf8' });
     expect(versionOut.trim()).toMatch(/^subagent-chain v\d+\.\d+\.\d+$/);
+
+    const dagPath = path.join(projectDir, 'dag.json');
+    const planOutPath = path.join(projectDir, 'ownership-plan.json');
+    const resultsPath = path.join(projectDir, 'results.json');
+
+    fs.writeFileSync(
+      dagPath,
+      JSON.stringify({
+        tasks: [
+          { id: 'T1', agent: 'coder-a', writeFiles: ['src/a.js'], readFiles: [] },
+          { id: 'T2', agent: 'coder-b', dependsOn: ['T1'], writeFiles: ['src/b.js'], readFiles: ['src/a.js'] }
+        ]
+      }),
+      'utf8'
+    );
+
+    const rawPlan = execFileSync(
+      process.execPath,
+      [cliBin, 'plan-waves', dagPath, '--no-config', '--out', planOutPath, '--json'],
+      { cwd: projectDir, encoding: 'utf8' }
+    );
+    const planReport = JSON.parse(rawPlan);
+    expect(planReport.conflictFree).toBe(true);
+    expect(planReport.waveCount).toBe(2);
+    expect(fs.existsSync(planOutPath)).toBe(true);
+
+    fs.writeFileSync(
+      resultsPath,
+      JSON.stringify([
+        {
+          agent: 'coder-a',
+          task: 'T1',
+          status: 'completed',
+          summary: 'Modified allowed file.',
+          modifiedFiles: ['src/a.js'],
+          evidence: { command: 'npm test', exitCode: 0, summary: '1 passed' }
+        },
+        {
+          agent: 'coder-b',
+          task: 'T2',
+          status: 'completed',
+          summary: 'Sneakily edited README.md outside scope.',
+          modifiedFiles: ['src/b.js', 'README.md'],
+          evidence: { command: 'npm test', exitCode: 0, summary: '1 passed' }
+        }
+      ]),
+      'utf8'
+    );
+
+    let mergeFailed = false;
+    try {
+      execFileSync(
+        process.execPath,
+        [cliBin, 'merge-results', resultsPath, '--plan', planOutPath, '--json'],
+        { cwd: projectDir, encoding: 'utf8' }
+      );
+    } catch (err) {
+      mergeFailed = true;
+      const out = JSON.parse(err.stdout.toString());
+      expect(out.merged).toBe(false);
+      expect(out.outOfScopeWrites).toHaveLength(1);
+      expect(out.outOfScopeWrites[0].file).toBe('README.md');
+    }
+    expect(mergeFailed).toBe(true);
   });
 
   it('rejects invalid targets and unknown CLI subcommands', () => {

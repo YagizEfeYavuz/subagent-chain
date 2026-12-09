@@ -52,7 +52,7 @@ Every worker MUST return these exact fields:
 
 1. **Require the contract upfront.** Embed the required handoff schema in every brief's `Output Format` section.
 2. **Audit completeness on receipt.** Reject and return any `completed` handoff that is missing `evidence.command`, `evidence.exitCode`, or an exact list of `modifiedFiles`.
-3. **Check scope compliance.** Confirm every path in `modifiedFiles` was listed in the worker's `writeFiles` (see `file-ownership-and-conflicts`).
+3. **Check scope compliance.** Confirm every path in `modifiedFiles` matches the worker's `writeFiles` (enforced automatically via `node scripts/merge-results.js <results.json> --plan <ownership-plan.json>`).
 4. **Store handoffs as discrete artifacts.** Save structured handoffs to disk or a dedicated bundle so `merge-results.js` can aggregate them without bloating orchestrator context (see `context-management`).
 5. **Route by status.** Send `completed` handoffs to review or merging; send `failed` / `blocked` handoffs directly to `failure-recovery`.
 

@@ -29,7 +29,11 @@ description: Use when breaking a scored specification into atomic subtasks, clas
                   \                     |                     /
    Wave 2:                      [T4: integration wiring & E2E tests]
    ```
-4. **Assign waves respecting caps.** Place all zero-dependency tasks into Wave 1 up to `effective_cap` from `adaptive-agent-scaling`. Overflow tasks roll into Wave 2+. Dependent tasks start only in the wave after all their `depends_on` tasks pass verification.
+4. **Assign waves respecting caps.** Run the wave planner CLI to automatically schedule `depends_on` edges, file ownership, and `max_agents` into conflict-free waves:
+   ```bash
+   node scripts/plan-waves.js <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
+   ```
+   Overflow tasks and dependent nodes roll into Wave 2+ automatically after their upstream dependencies verify.
 5. **Attach a verification criterion to every node.** Each node MUST specify the exact command, test file, or output schema that proves it succeeded.
 6. **Re-check independent count.** If decomposition reveals more or fewer independent subtasks than initially estimated, immediately loop back to `adaptive-agent-scaling` to update agent count and waves.
 
