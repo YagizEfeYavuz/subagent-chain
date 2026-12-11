@@ -5,7 +5,7 @@ description: Use when breaking a scored specification into atomic subtasks, clas
 
 # Task Decomposition
 
-**IRON LAW:** Every subtask in the plan MUST have a single clear deliverable, explicit upstream dependencies, declared file scope, and a concrete verification check. No vague "help with X" tasks.
+**Core rule:** Every subtask in the plan must have a single clear deliverable, explicit upstream dependencies, declared file scope, and a concrete verification check. No vague "help with X" tasks. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

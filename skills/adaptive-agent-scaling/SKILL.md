@@ -5,7 +5,7 @@ description: Use when determining how many subagents to launch for a scored task
 
 # Adaptive Agent Scaling
 
-**IRON LAW:** Agent count scales with **independent subtasks**, NEVER with raw task difficulty. A hard, tightly coupled task gets a stronger tier and deeper review, not more conflicting workers.
+**Core rule:** Agent count scales with **independent subtasks**, Do not with raw task difficulty. A hard, tightly coupled task gets a stronger tier and deeper review, not more conflicting workers. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

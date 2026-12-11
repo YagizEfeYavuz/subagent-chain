@@ -5,7 +5,7 @@ description: Use when a clear specification exists and you must quantify task co
 
 # Task Complexity Scoring
 
-**IRON LAW:** NEVER guess agent counts by intuition. Score every non-trivial task across all six dimensions first, compute the normalized 1-5 complexity score, and document the rationale.
+**Core rule:** Do not guess agent counts by intuition. Score every non-trivial task across all six dimensions first, compute the normalized 1-5 complexity score, and document the rationale. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

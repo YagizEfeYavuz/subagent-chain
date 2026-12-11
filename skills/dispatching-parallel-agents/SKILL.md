@@ -5,7 +5,7 @@ description: Use when launching multiple independent subagents simultaneously in
 
 # Dispatching Parallel Agents
 
-**IRON LAW:** NEVER launch parallel agents whose write scopes overlap or whose briefs have not passed validation. Dispatch in strictly capped waves and wait for verifiable handoffs before starting dependent waves.
+**Core rule:** Do not launch parallel agents whose write scopes overlap or whose briefs have not passed validation. Dispatch in strictly capped waves and wait for verifiable handoffs before starting dependent waves. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

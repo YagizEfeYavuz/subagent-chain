@@ -5,7 +5,7 @@ description: Use when assigning capability tiers (strong, medium, fast) to orche
 
 # Model Routing and Cost
 
-**IRON LAW:** ALWAYS route by capability tier (`strong`, `medium`, `fast`) — NEVER hardcode vendor or model names in skills, briefs, or scripts. Spend `strong` capacity on decisions and verification, not bulk boilerplate.
+**Core rule:** Always route by capability tier (`strong`, `medium`, `fast`) — Do not hardcode vendor or model names in skills, briefs, or scripts. Spend `strong` capacity on decisions and verification, not bulk boilerplate. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

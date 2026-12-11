@@ -5,7 +5,7 @@ description: Use when subagent briefs grow bloated, orchestrator context nears s
 
 # Context Management
 
-**IRON LAW:** Give every subagent the **minimum complete context** needed for its exact deliverable — never forward raw conversation histories or unrelated files. Pass artifact paths and distilled summaries across waves.
+**Core rule:** Give every subagent the **minimum complete context** needed for its exact deliverable — never forward raw conversation histories or unrelated files. Pass artifact paths and distilled summaries across waves. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

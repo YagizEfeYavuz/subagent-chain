@@ -14,3 +14,6 @@ docs/assets/layout/img/
 docs/assets/layout/hero-*.html
 docs/assets/moments/_demo/
 docs/assets/starter.html
+
+# Local promo assets (large binaries)
+promo/

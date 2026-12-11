@@ -92,6 +92,12 @@ npm test
 npm run validate-skills
 ```
 
+### Claude Code plugin marketplace
+
+```text
+/plugin install subagent-chain --marketplace YagizEfeYavuz/subagent-chain
+```
+
 ### Skill ve Komut Kurulumu (Dünyanın Her Yerinden Tek Komutla)
 
 Herhangi bir bilgisayardan doğrudan npm (veya GitHub) üzerinden kurup AI araçlarına bağlayabilirsiniz:

@@ -5,7 +5,7 @@ description: Use when starting any multi-step task, coordinating subagents, or d
 
 # Using Subagent Chain
 
-**IRON LAW:** NEVER spawn a subagent or skip to execution without routing through this map first. Every skill owns one responsibility; follow the chain strictly and cross-reference instead of improvising.
+**Core rule:** Do not spawn a subagent or skip to execution without routing through this map first. Every skill owns one responsibility; follow the chain strictly and cross-reference instead of improvising. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
@@ -16,6 +16,28 @@ description: Use when starting any multi-step task, coordinating subagents, or d
 ## When not to use
 
 - Trivial single-command lookups or one-line edits where solo execution takes less than one minute (still obey `verification-before-completion` before claiming success).
+
+## Fast path (small tasks)
+
+Reading all 19 skills is itself a cost. For tasks that touch 1-3 files with one obvious approach, skip the full chain:
+
+1. Score informally (see `task-complexity-scoring` rubric); if the score is `1` or `2`, work solo or with at most one subagent.
+2. Write a short brief (Goal, Owned Files, Verification) using `writing-agent-briefs`.
+3. Finish with `verification-before-completion`.
+
+Load the remaining skills only when the task grows, fails, or needs parallel writers.
+
+## Using this chain in Claude Code
+
+| Chain concept | Claude Code mechanism |
+|---|---|
+| Spawn a worker | `Agent` tool; `subagent_type: "fork"` inherits context, a fresh agent needs a self-contained brief |
+| Capability tiers (`strong`/`medium`/`fast`) | The `model` override on the `Agent` tool |
+| Parallel wave | Several `Agent` calls in one message |
+| Write isolation | `isolation: "worktree"` on the `Agent` tool (see `worktree-isolation`) |
+| Handoff | The subagent's final report; require the evidence fields from `handoff-protocols` in the brief |
+
+Only spawn subagents when the user asked for delegation or the task clearly has independent parts.
 
 ## Skill Map & Decision Tree
 

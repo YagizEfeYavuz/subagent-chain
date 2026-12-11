@@ -5,7 +5,7 @@ description: Use when a subagent fails verification, times out, hits a blocker, 
 
 # Failure Recovery
 
-**IRON LAW:** NEVER blindly re-run the exact same brief expecting a different result. Follow the strict **3-Strike Escalation Ladder** and log every retry in the execution telemetry.
+**Core rule:** Do not blindly re-run the exact same brief expecting a different result. Follow the strict **3-Strike Escalation Ladder** and log every retry in the execution telemetry. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

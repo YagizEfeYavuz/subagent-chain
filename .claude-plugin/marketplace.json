@@ -1,0 +1,13 @@
+{
+  "name": "subagent-chain",
+  "owner": {
+    "name": "YagizEfeYavuz"
+  },
+  "plugins": [
+    {
+      "name": "subagent-chain",
+      "source": "./",
+      "description": "Skill chain and offline CLI for multi-subagent orchestration."
+    }
+  ]
+}

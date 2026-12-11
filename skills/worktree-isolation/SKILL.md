@@ -5,7 +5,7 @@ description: Use when running parallel subagents that edit files, build, or run 
 
 # Worktree Isolation
 
-**IRON LAW:** NEVER let two concurrent write-capable subagents share one working tree when they run builds, tests, or git commands in parallel. Isolate each worker in its own `git worktree` and branch, verify inside that worktree, and remove worktrees only after merging or discarding changes.
+**Core rule:** Do not let two concurrent write-capable subagents share one working tree when they run builds, tests, or git commands in parallel. Isolate each worker in its own `git worktree` and branch, verify inside that worktree, and remove worktrees only after merging or discarding changes. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
