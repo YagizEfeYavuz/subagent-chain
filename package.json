@@ -1,6 +1,6 @@
 {
   "name": "subagent-chain",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "An interconnected skill chain and CLI toolkit for orchestrating, scaling, and verifying multi-subagent systems.",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,9 @@
   },
   "files": [
     ".subagent-chain.json",
+    ".claude-plugin/",
     "bin/",
+    "evals/",
     "commands/",
     "examples/",
     "rules/",

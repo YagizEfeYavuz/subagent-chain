@@ -5,7 +5,7 @@ description: Use when combining verified outputs, diffs, or research findings fr
 
 # Result Merging
 
-**IRON LAW:** NEVER concatenate subagent outputs blindly. Every merged bundle MUST be validated for missing evidence, conflicting file writes, contradictory findings, and post-merge integration tests.
+**Core rule:** Do not concatenate subagent outputs blindly. Every merged bundle must be validated for missing evidence, conflicting file writes, contradictory findings, and post-merge integration tests. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

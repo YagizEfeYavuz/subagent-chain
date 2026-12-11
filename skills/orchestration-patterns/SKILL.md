@@ -5,7 +5,7 @@ description: Use when choosing a multi-agent coordination topology (orchestrator
 
 # Orchestration Patterns
 
-**IRON LAW:** Pick the simplest topology that matches the task's dependency graph. NEVER use a complex debate or hierarchical topology when a flat orchestrator-worker or linear pipeline solves the problem cleanly.
+**Core rule:** Pick the simplest topology that matches the task's dependency graph. Do not use a complex debate or hierarchical topology when a flat orchestrator-worker or linear pipeline solves the problem cleanly. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

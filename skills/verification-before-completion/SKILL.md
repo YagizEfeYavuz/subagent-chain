@@ -5,7 +5,7 @@ description: Use when about to claim any task, subagent handoff, merge, fix, or 
 
 # Verification Before Completion
 
-**IRON LAW:** NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE. A subagent reporting "done" is NEVER sufficient — require fresh command output, exit code `0`, test counts, or a verified diff.
+**Core rule:** NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE. A subagent reporting "done" is Do not sufficient — require fresh command output, exit code `0`, test counts, or a verified diff. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

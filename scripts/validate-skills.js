@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_LINES = 300;
+const MAX_DESCRIPTION_CHARS = 250;
 const HARDCODED_MODEL_REGEX = /\b(?:gpt-4[a-z0-9.-]*|gpt-5[a-z0-9.-]*|claude-(?:3|4|sonnet|opus|haiku)[a-z0-9.-]*|gemini-(?:1\.5|2\.[05]|3\.[0-9])[a-z0-9.-]*|o1-(?:mini|preview)|o3-mini)\b/i;
 const REQUIRED_HEADINGS = [
   { label: '## When to use', regex: /^##\s+When to use\s*$/m },
@@ -112,6 +113,8 @@ export function validateSkillsDirectory(skillsDir) {
 
       if (!fm.description) {
         errors.push('Frontmatter missing required "description" field.');
+      } else if (fm.description.length > MAX_DESCRIPTION_CHARS) {
+        errors.push(`Frontmatter description is ${fm.description.length} chars (max ${MAX_DESCRIPTION_CHARS}); descriptions are loaded into every session's context.`);
       } else if (!fm.description.startsWith('Use when ')) {
         errors.push(`Frontmatter description must start with "Use when " (got: "${fm.description.slice(0, 40)}...").`);
       }
@@ -193,6 +196,7 @@ function printUsage() {
 Validates all skills/*/SKILL.md files:
   - ASCII kebab-case directory names matching frontmatter "name"
   - Valid YAML frontmatter with "description" starting with "Use when "
+  - Description length <= 250 characters
   - File length <= 300 lines
   - Required sections: When to use, When not to use, Steps, Common mistakes, Next skill
   - All "Next skill" references resolve to existing skill folders`);

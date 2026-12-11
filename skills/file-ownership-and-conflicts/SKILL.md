@@ -5,7 +5,7 @@ description: Use when assigning files to concurrent subagents, detecting write-w
 
 # File Ownership and Conflicts
 
-**IRON LAW:** In any concurrent wave, every mutable file MUST have at most **one** writer. Never rely on git merge luck to resolve two subagents editing the same file simultaneously.
+**Core rule:** In any concurrent wave, every mutable file must have at most **one** writer. Never rely on git merge luck to resolve two subagents editing the same file simultaneously. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

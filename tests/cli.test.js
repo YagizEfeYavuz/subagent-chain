@@ -173,3 +173,22 @@ describe('subagent-chain CLI', () => {
     expect(runCli(['--help'])).toBe(0);
   });
 });
+
+import { findSkillDrift, installOrchestra } from '../bin/subagent-chain.js';
+import osMod from 'node:os';
+import fsMod from 'node:fs';
+import pathMod from 'node:path';
+
+describe('install drift detection', () => {
+  it('refreshes stale agents skills and reports drift before install', () => {
+    const home = fsMod.mkdtempSync(pathMod.join(osMod.tmpdir(), 'sc-home-'));
+    const dir = pathMod.join(home, '.agents', 'skills', 'using-subagent-chain');
+    fsMod.mkdirSync(dir, { recursive: true });
+    fsMod.writeFileSync(pathMod.join(dir, 'SKILL.md'), 'stale');
+    const skillsDir = pathMod.join(home, '.agents', 'skills');
+    expect(findSkillDrift(skillsDir)).toContain('using-subagent-chain');
+    installOrchestra({ target: 'agents', homeDir: home });
+    expect(findSkillDrift(skillsDir)).toEqual([]);
+    fsMod.rmSync(home, { recursive: true, force: true });
+  });
+});

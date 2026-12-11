@@ -5,7 +5,7 @@ description: Use when a user request is ambiguous, underspecified, or spans mult
 
 # Agent Brainstorming
 
-**IRON LAW:** NEVER decompose or dispatch subagents against an ambiguous goal. Ambiguity multiplies across every spawned agent and produces conflicting work that costs more to reconcile than to specify upfront.
+**Core rule:** Do not decompose or dispatch subagents against an ambiguous goal. Ambiguity multiplies across every spawned agent and produces conflicting work that costs more to reconcile than to specify upfront. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

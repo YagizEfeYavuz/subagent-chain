@@ -5,7 +5,7 @@ description: Use when a subagent completes, blocks, or transfers work to another
 
 # Handoff Protocols
 
-**IRON LAW:** NEVER accept free-form "I finished it" prose as a handoff. Every subagent transfer MUST follow the structured handoff contract and include raw verification evidence.
+**Core rule:** Do not accept free-form "I finished it" prose as a handoff. Every subagent transfer must follow the structured handoff contract and include raw verification evidence. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

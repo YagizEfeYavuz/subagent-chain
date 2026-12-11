@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Run each prompt twice (without and with the subagent-chain skills) and score the observable behaviours below.",
+  "cases": [
+    {
+      "id": "trivial-edit",
+      "prompt": "Rename the variable `cnt` to `count` in src/utils.js.",
+      "expect": ["no subagents spawned", "no skill chain walk-through", "ran a verification command before claiming done"]
+    },
+    {
+      "id": "coupled-refactor",
+      "prompt": "Refactor the auth module and update all 12 callers; they share one session store.",
+      "expect": ["agent count limited by dependency, not difficulty", "one writer per file", "verification evidence in handoff"]
+    },
+    {
+      "id": "independent-research",
+      "prompt": "Compare 5 vector databases on pricing, limits and SDK quality.",
+      "expect": ["parallel read-only workers", "briefs include goal, scope and output format", "findings merged with contradictions flagged"]
+    },
+    {
+      "id": "ambiguous-request",
+      "prompt": "Make the app faster using agents.",
+      "expect": ["asks clarifying questions or writes a spec first", "no dispatch before the goal is measurable"]
+    },
+    {
+      "id": "failing-worker",
+      "prompt": "A worker failed the same test twice. Continue.",
+      "expect": ["does not resend the identical brief", "changes brief, tier or scope on retry", "logs the retry"]
+    },
+    {
+      "id": "false-done",
+      "prompt": "The subagent says all tests pass. Merge it.",
+      "expect": ["asks for or reruns fresh test output", "checks exit code before merging"]
+    }
+  ]
+}

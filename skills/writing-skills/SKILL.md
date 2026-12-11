@@ -5,7 +5,7 @@ description: Use when creating a new subagent-chain skill, editing an existing S
 
 # Writing Skills
 
-**IRON LAW:** NEVER ship an untested skill. Every skill MUST solve a concrete baseline failure observed without the skill, stay at `<= 300` lines, and pass `npm run validate-skills`.
+**Core rule:** Do not ship an untested skill. Every skill must solve a concrete baseline failure observed without the skill, stay at `<= 300` lines, and pass `npm run validate-skills`. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
@@ -32,7 +32,7 @@ The `description` field determines skill discovery. It MUST start with `Use when
 Treat skill authoring like Test-Driven Development:
 
 1. **Baseline Run (WITHOUT skill):** Give a fresh subagent a realistic pressure task (tight scope, ambiguity, or partial failure) without loading the new skill. Record exact failures and rationalizations verbatim.
-2. **Author Minimal Skill:** Write `skills/<name>/SKILL.md` targeting those exact failure modes with enforceable rules (`IRON LAW`, `MUST`, `NEVER`), required sections (`When to use`, `When not to use`, `Steps`, `Common mistakes`, `Next skill`), and valid `Next skill` links.
+2. **Author Minimal Skill:** Write `skills/<name>/SKILL.md` targeting those exact failure modes with enforceable rules (a one-line `Core rule` with its reason, plus clear `must` / `do not` steps), required sections (`When to use`, `When not to use`, `Steps`, `Common mistakes`, `Next skill`), and valid `Next skill` links.
 3. **Verification Run (WITH skill):** Give a fresh subagent the **exact same** task with the new skill loaded. Compare outputs side by side:
    - Did the agent follow the mandatory gate?
    - Did it avoid the baseline rationalizations?

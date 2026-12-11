@@ -5,7 +5,7 @@ description: Use when delegating code implementation to subagents and enforcing 
 
 # Subagent-Driven Development
 
-**IRON LAW:** NEVER merge or accept subagent-written code after a single self-check. Every implementation subtask MUST pass **Stage 1 (Spec Compliance Review)** and **Stage 2 (Code Quality Review)** in that exact order, backed by fresh test output.
+**Core rule:** Do not merge or accept subagent-written code after a single self-check. Every implementation subtask must pass **Stage 1 (Spec Compliance Review)** and **Stage 2 (Code Quality Review)** in that exact order, backed by fresh test output. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

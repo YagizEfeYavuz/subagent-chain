@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- `worktree-isolation` skill (19th skill) and `/isolate-worktrees` command (9th command); `plan-waves` CLI with automatic wave planning and write-scope enforcement.
+- "Fast path" and "Using this chain in Claude Code" sections in `using-subagent-chain` so small tasks avoid the full chain.
+- `doctor` drift checks (`drift-claude`, `drift-agents`) that flag installed skills differing from the package.
+- `validate-skills` now enforces a 250-character description limit.
+- `.claude-plugin/` manifests for installing via Claude Code plugin marketplaces.
+- `evals/` baseline-vs-with-skill scenario set and a schema test.
+- Node 24 in the CI matrix.
+
+### Changed
+- Skills open with a reasoned `Core rule` instead of all-caps `IRON LAW` / `NEVER` wording.
+- `install --target agents` now refreshes existing skills instead of skipping them, and `--target claude` replaces each skill directory so removed files do not linger.
+- `promo/` is git-ignored.
+
 ### Changed
 - Renamed project, CLI binary, and documentation from `agent-orchestra` to `subagent-chain`, and published the bilingual GitHub Pages site (`docs/`).
 - Documented `npm 12+` (`allow-remote=none`) `git clone` installation fallback and Google Gemini / Antigravity attribution.

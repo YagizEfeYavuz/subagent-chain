@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -140,7 +141,9 @@ export function installOrchestra({ target = 'all', homeDir = os.homedir(), dryRu
         }
         fs.mkdirSync(claudeSkillsDest, { recursive: true });
         for (const skill of skillDirs) {
-          copyDirRecursive(path.join(skillsSrc, skill), path.join(claudeSkillsDest, skill));
+          const dest = path.join(claudeSkillsDest, skill);
+          fs.rmSync(dest, { recursive: true, force: true });
+          copyDirRecursive(path.join(skillsSrc, skill), dest);
         }
       }
     }
@@ -154,9 +157,8 @@ export function installOrchestra({ target = 'all', homeDir = os.homedir(), dryRu
         fs.mkdirSync(agentsSkillsDest, { recursive: true });
         for (const skill of skillDirs) {
           const dest = path.join(agentsSkillsDest, skill);
-          if (!fs.existsSync(dest)) {
-            copyDirRecursive(path.join(skillsSrc, skill), dest);
-          }
+          fs.rmSync(dest, { recursive: true, force: true });
+          copyDirRecursive(path.join(skillsSrc, skill), dest);
         }
       }
     }
@@ -222,6 +224,23 @@ export function uninstallOrchestra({ target = 'all', homeDir = os.homedir(), dry
   return { uninstalled: !dryRun, dryRun, target, removed };
 }
 
+function hashFile(file) {
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+/** Returns skill names whose installed SKILL.md is missing or differs from the packaged copy. */
+export function findSkillDrift(installedSkillsDir) {
+  const skillsSrc = path.join(PACKAGE_ROOT, 'skills');
+  const drift = [];
+  for (const d of fs.readdirSync(skillsSrc, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    const src = path.join(skillsSrc, d.name, 'SKILL.md');
+    const dest = path.join(installedSkillsDir, d.name, 'SKILL.md');
+    if (!fs.existsSync(dest) || hashFile(src) !== hashFile(dest)) drift.push(d.name);
+  }
+  return drift;
+}
+
 export function runDoctor({ homeDir = os.homedir() } = {}) {
   const nodeMajor = Number(process.versions.node.split('.')[0]);
   const skillReport = validateSkillsDirectory(path.join(PACKAGE_ROOT, 'skills'));
@@ -236,6 +255,20 @@ export function runDoctor({ homeDir = os.homedir() } = {}) {
     { name: 'install-claude', ok: fs.existsSync(claudeCmd), optional: true, detail: claudeCmd },
     { name: 'install-agents', ok: fs.existsSync(agentsSkill), optional: true, detail: agentsSkill }
   ];
+
+  for (const [name, dir, present] of [
+    ['drift-claude', path.join(homeDir, '.claude', 'skills'), fs.existsSync(claudeCmd)],
+    ['drift-agents', path.join(homeDir, '.agents', 'skills'), fs.existsSync(agentsSkill)]
+  ]) {
+    if (!present) continue;
+    const drift = findSkillDrift(dir);
+    checks.push({
+      name,
+      ok: drift.length === 0,
+      optional: true,
+      detail: drift.length === 0 ? 'installed skills match package' : `stale or missing: ${drift.join(', ')} (run: subagent-chain install)`
+    });
+  }
 
   const healthy = checks.filter((c) => !c.optional).every((c) => c.ok);
   return { version: pkgJson.version, healthy, checks };

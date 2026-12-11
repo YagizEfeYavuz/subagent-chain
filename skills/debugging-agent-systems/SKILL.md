@@ -5,7 +5,7 @@ description: Use when a multi-agent workflow produces flaky results, excessive r
 
 # Debugging Agent Systems
 
-**IRON LAW:** NEVER tune prompts or add agents by guesswork. Inspect structured JSON execution logs first, isolate the exact bottleneck or failure mode with evidence, then apply one targeted fix.
+**Core rule:** Do not tune prompts or add agents by guesswork. Inspect structured JSON execution logs first, isolate the exact bottleneck or failure mode with evidence, then apply one targeted fix. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

@@ -5,7 +5,7 @@ description: Use when authoring self-contained task briefs for subagents so each
 
 # Writing Agent Briefs
 
-**IRON LAW:** A subagent starts with zero hidden knowledge of the orchestrator's conversation. NEVER dispatch a brief that omits Goal, Context, Owned Files, Do-Not List, Output Format, or Verification — and ALWAYS validate briefs before dispatch.
+**Core rule:** A subagent starts with zero hidden knowledge of the orchestrator's conversation. Do not dispatch a brief that omits Goal, Context, Owned Files, Do-Not List, Output Format, or Verification — and Always validate briefs before dispatch. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 

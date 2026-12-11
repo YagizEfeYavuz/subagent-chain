@@ -1,0 +1,13 @@
+{
+  "name": "subagent-chain",
+  "version": "1.1.0",
+  "description": "Interconnected skill chain for planning, scaling, executing and verifying multi-subagent work.",
+  "author": {
+    "name": "YagizEfeYavuz"
+  },
+  "homepage": "https://github.com/YagizEfeYavuz/subagent-chain",
+  "repository": "https://github.com/YagizEfeYavuz/subagent-chain",
+  "license": "MIT",
+  "skills": "./skills",
+  "commands": "./commands"
+}
