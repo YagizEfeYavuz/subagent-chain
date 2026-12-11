@@ -92,6 +92,12 @@ npm test
 npm run validate-skills
 ```
 
+### Claude Code plugin marketplace
+
+```text
+/plugin install subagent-chain --marketplace YagizEfeYavuz/subagent-chain
+```
+
 ### Installing Skills & Slash Commands (Any Machine, Worldwide)
 
 Install globally on any computer from npm (or GitHub) and link into your AI runtimes in two commands:
