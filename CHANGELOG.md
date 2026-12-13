@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-13
+
+### Fixed
+- Installed skills, commands and `AGENTS.md` no longer point at `node scripts/*.js` or `skills/<name>/SKILL.md`, which do not exist outside this repository. They now call the `subagent-chain` CLI and name skills.
+- Garbled sentences left by the 1.1.0 tone change in `adaptive-agent-scaling` and `verification-before-completion`.
+
+### Changed
+- `using-subagent-chain` triggers on delegation and multi-agent coordination, not on every multi-step task.
+- `adaptive-agent-scaling` states that the per-score ranges are not targets and that `max_agents` still applies.
+- `validate-skills` rejects repo-relative script and skill paths.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

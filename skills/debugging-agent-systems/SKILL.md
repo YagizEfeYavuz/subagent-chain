@@ -53,7 +53,7 @@ Every agent execution MUST emit a JSON record matching this schema (stored as a 
 1. **Collect the run log** in the schema above (do not strip failed or cancelled attempts).
 2. **Run the log analyzer CLI:**
    ```bash
-   node scripts/analyze-logs.js <agent-logs.json>
+   subagent-chain analyze-logs <agent-logs.json>
    ```
 3. **Diagnose by symptom:**
    - **High retry rate (`retries >= 2`):** Under-specified brief or task too big → fix via `writing-agent-briefs` or split via `task-decomposition`.

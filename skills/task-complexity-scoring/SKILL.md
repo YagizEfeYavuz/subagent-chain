@@ -47,7 +47,7 @@ Sum all six dimensions (`raw_total` from `0` to `18`) and normalize to a `1-5` s
 1. **Prepare dimension inputs.** Gather the frozen spec and assign an integer `0-3` for each of the six dimensions, writing a one-line justification for every score.
 2. **Run the estimator CLI.** Execute:
    ```bash
-   node scripts/estimate-complexity.js <task-spec.json>
+   subagent-chain estimate <task-spec.json>
    ```
    Verify exit code `0` and inspect the dimension breakdown and normalized `1-5` score.
 3. **Record the scoring summary.** Emit:

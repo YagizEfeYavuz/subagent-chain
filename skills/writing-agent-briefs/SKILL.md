@@ -5,7 +5,7 @@ description: Use when authoring self-contained task briefs for subagents so each
 
 # Writing Agent Briefs
 
-**Core rule:** A subagent starts with zero hidden knowledge of the orchestrator's conversation. Do not dispatch a brief that omits Goal, Context, Owned Files, Do-Not List, Output Format, or Verification — and Always validate briefs before dispatch. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
+**Core rule:** A subagent starts with zero hidden knowledge of the orchestrator's conversation. Do not dispatch a brief that omits Goal, Context, Owned Files, Do-Not List, Output Format, or Verification — and always validate briefs before dispatch. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
@@ -45,7 +45,7 @@ Use the matching template in `templates/` instead of writing briefs from scratch
 3. **Audit for hidden assumptions.** Ask: *"Could a fresh agent with no prior chat history complete this without guessing?"* If not, add the missing contract or path.
 4. **Validate via CLI before dispatch:**
    ```bash
-   node scripts/validate-brief.js <brief-file.md>
+   subagent-chain validate-brief <brief-file.md>
    ```
    Fix every reported error until exit code is `0`.
 5. **Attach tier recommendation** from `model-routing-and-cost` (`strong`, `medium`, or `fast`).

@@ -5,7 +5,7 @@ description: Use when about to claim any task, subagent handoff, merge, fix, or 
 
 # Verification Before Completion
 
-**Core rule:** NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE. A subagent reporting "done" is Do not sufficient — require fresh command output, exit code `0`, test counts, or a verified diff. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
+**Core rule:** NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE. A subagent reporting "done" is not sufficient — require fresh command output, exit code `0`, test counts, or a verified diff. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
@@ -24,8 +24,8 @@ description: Use when about to claim any task, subagent handoff, merge, fix, or 
 | Subagent task done | Command output (`exit 0`), test count, or VCS diff | Subagent prose saying "done" or "fixed" |
 | Tests pass | Full test command run *after* the final edit showing `0` failures | Earlier test run before last edit, "should pass" |
 | CLI script works | Executed CLI against real fixture/example with observed stdout & exit code | Code review alone, "looks right" |
-| Conflicts resolved | `node scripts/check-conflicts.js` exits `0` | Manual eyeballing of file lists |
-| Skills valid | `node scripts/validate-skills.js` exits `0` | Reading markdown without running validator |
+| Conflicts resolved | `subagent-chain check-conflicts` exits `0` | Manual eyeballing of file lists |
+| Skills valid | `subagent-chain validate-skills` exits `0` | Reading markdown without running validator |
 | Requirements met | Line-by-line check against frozen spec acceptance criteria | "Tests pass so spec must be done" |
 
 ## Steps

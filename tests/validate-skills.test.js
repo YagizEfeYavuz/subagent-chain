@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it, expect, afterEach } from 'vitest';
-import { validateSkillsDirectory, parseFrontmatter } from '../scripts/validate-skills.js';
+import { validateSkillsDirectory, parseFrontmatter, findUnportableRefs } from '../scripts/validate-skills.js';
 
 const tempDirs = [];
 
@@ -144,5 +144,24 @@ Never.
     expect(report.unreachableSkills).toEqual(['orphan-skill']);
     const entry = report.results.find((r) => r.skill === 'using-subagent-chain');
     expect(entry.errors.some((e) => e.includes('Hardcoded vendor model name'))).toBe(true);
+  });
+});
+
+describe('portable references', () => {
+  it('flags repo-relative script and skill paths', () => {
+    expect(findUnportableRefs('Run `node scripts/check-conflicts.js x.json` per `skills/result-merging/SKILL.md`.'))
+      .toEqual(['node scripts/check-conflicts.js', 'skills/result-merging/SKILL.md']);
+  });
+
+  it('accepts CLI commands, sibling links and skill names', () => {
+    expect(findUnportableRefs('`subagent-chain check-conflicts`, [writing-skills](../writing-skills/SKILL.md), `result-merging`')).toEqual([]);
+  });
+
+  it('keeps every shipped skill, command and AGENTS.md runnable from another project', () => {
+    const files = ['AGENTS.md', 'rules/AGENTS.md']
+      .concat(fs.readdirSync('commands').map((f) => path.join('commands', f)))
+      .concat(fs.readdirSync('skills', { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => path.join('skills', f)));
+    const offenders = files.flatMap((f) => findUnportableRefs(fs.readFileSync(f, 'utf8')).map((ref) => `${f}: ${ref}`));
+    expect(offenders).toEqual([]);
   });
 });

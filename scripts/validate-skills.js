@@ -7,6 +7,8 @@ const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_LINES = 300;
 const MAX_DESCRIPTION_CHARS = 250;
 const HARDCODED_MODEL_REGEX = /\b(?:gpt-4[a-z0-9.-]*|gpt-5[a-z0-9.-]*|claude-(?:3|4|sonnet|opus|haiku)[a-z0-9.-]*|gemini-(?:1\.5|2\.[05]|3\.[0-9])[a-z0-9.-]*|o1-(?:mini|preview)|o3-mini)\b/i;
+// Installed skills run inside other projects, where this repo's scripts/ and skills/ folders do not exist.
+const UNPORTABLE_REF_REGEX = /node\s+scripts\/[\w-]+\.js|(?<![\w-])skills\/[a-z0-9-]+\/SKILL\.md/g;
 const REQUIRED_HEADINGS = [
   { label: '## When to use', regex: /^##\s+When to use\s*$/m },
   { label: '## When not to use', regex: /^##\s+When not to use\s*$/m },
@@ -14,6 +16,10 @@ const REQUIRED_HEADINGS = [
   { label: '## Common mistakes', regex: /^##\s+Common mistakes\s*$/m },
   { label: '## Next skill', regex: /^##\s+Next skill\s*$/m }
 ];
+
+export function findUnportableRefs(content) {
+  return content.match(UNPORTABLE_REF_REGEX) || [];
+}
 
 export function parseFrontmatter(content) {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
@@ -125,6 +131,10 @@ export function validateSkillsDirectory(skillsDir) {
       errors.push(`Hardcoded vendor model name "${modelMatch[0]}" found. Use capability tiers ("strong", "medium", "fast") per model-routing-and-cost.`);
     }
 
+    for (const ref of findUnportableRefs(content)) {
+      errors.push(`Repo-relative reference "${ref}" breaks in other projects. Use a "subagent-chain <command>" or the skill name.`);
+    }
+
     for (const req of REQUIRED_HEADINGS) {
       if (!req.regex.test(content)) {
         errors.push(`Missing required section "${req.label}".`);
@@ -199,7 +209,8 @@ Validates all skills/*/SKILL.md files:
   - Description length <= 250 characters
   - File length <= 300 lines
   - Required sections: When to use, When not to use, Steps, Common mistakes, Next skill
-  - All "Next skill" references resolve to existing skill folders`);
+  - All "Next skill" references resolve to existing skill folders
+  - No repo-relative references (node scripts/*.js, skills/<name>/SKILL.md)`);
 }
 
 function isDirectRun(metaUrl) {

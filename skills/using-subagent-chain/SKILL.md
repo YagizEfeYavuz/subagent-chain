@@ -1,21 +1,22 @@
 ---
 name: using-subagent-chain
-description: Use when starting any multi-step task, coordinating subagents, or deciding which subagent-chain skill applies before planning or dispatching work.
+description: Use when delegating work to subagents or coordinating several agents, to pick which subagent-chain skill applies before planning or dispatching.
 ---
 
 # Using Subagent Chain
 
-**Core rule:** Do not spawn a subagent or skip to execution without routing through this map first. Every skill owns one responsibility; follow the chain strictly and cross-reference instead of improvising. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
+**Core rule:** Do not spawn a subagent without routing through this map first. Every skill owns one responsibility; follow the chain strictly and cross-reference instead of improvising. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
-- Starting any task that might benefit from planning, scoring, or subagent delegation.
+- The user asks for subagents, or a task has independent parts worth running in parallel.
 - Unsure which skill governs your current orchestration phase.
 - Mid-flight when a task stalls, scales, conflicts, or needs verification.
 
 ## When not to use
 
 - Trivial single-command lookups or one-line edits where solo execution takes less than one minute (still obey `verification-before-completion` before claiming success).
+- Multi-step work you will do yourself, with nothing to delegate.
 
 ## Fast path (small tasks)
 
@@ -26,6 +27,10 @@ Reading all 19 skills is itself a cost. For tasks that touch 1-3 files with one 
 3. Finish with `verification-before-completion`.
 
 Load the remaining skills only when the task grows, fails, or needs parallel writers.
+
+## The CLI
+
+Commands written as `subagent-chain <name>` need the CLI on PATH (`npm install -g subagent-chain`). If it is missing, apply the same check by hand and say that it was not machine-checked.
 
 ## Using this chain in Claude Code
 

@@ -12,4 +12,4 @@ When the user explicitly invokes any of the following slash commands in chat, im
 - `/scale-agents` -> `commands/scale-agents.md`
 - `/isolate-worktrees` -> `commands/isolate-worktrees.md`
 
-For any multi-subagent orchestration request, start from `skills/using-subagent-chain/SKILL.md`.
+For any multi-subagent orchestration request, start from the `using-subagent-chain` skill.

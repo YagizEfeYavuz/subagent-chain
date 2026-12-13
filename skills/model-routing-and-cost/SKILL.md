@@ -36,13 +36,13 @@ description: Use when assigning capability tiers (strong, medium, fast) to orche
    Feed `budget_cap` directly into `adaptive-agent-scaling`.
 2. **Reserve 25-35% of budget for review & recovery.** Never allocate 100% of `token_budget` to Wave 1 implementers; leave headroom for two-stage reviews (`subagent-driven-development`) and retries.
 3. **Escalate tier selectively.** Upgrade an individual subtask from `medium` to `strong` only after confirming the brief itself is clear (do not mask a bad brief with an expensive tier).
-4. **Track actual token burn.** Require every log entry (`debugging-agent-systems`) to record `tokens`, and audit hotspots with `node scripts/analyze-logs.js`.
+4. **Track actual token burn.** Require every log entry (`debugging-agent-systems`) to record `tokens`, and audit hotspots with `subagent-chain analyze-logs`.
 
 ## Steps
 
 1. **Assign a tier to each role** in the current wave using the Capability Tier Matrix.
 2. **Calculate `budget_cap`** from `token_budget`, `max_cost`, and reserve margin (25-35% for review/merging).
-3. **Pass `budget_cap` and `model_limit`** to `node scripts/recommend-agent-count.js`.
+3. **Pass `budget_cap` and `model_limit`** to `subagent-chain scale`.
 4. **Monitor spend per wave.** If cumulative spend crosses 75% of budget, downgrade non-critical summarization/discovery roles to `fast` and tighten wave size.
 
 ## Common mistakes

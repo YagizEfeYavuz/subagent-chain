@@ -22,8 +22,8 @@ description: Use when launching multiple independent subagents simultaneously in
 
 1. **Run pre-flight gate.** Confirm all three checks passed for the current wave:
    - Wave size `<= effective_cap` from `adaptive-agent-scaling`.
-   - `node scripts/check-conflicts.js <ownership.json>` exited `0`.
-   - Every brief passed `node scripts/validate-brief.js <brief>`.
+   - `subagent-chain check-conflicts <ownership.json>` exited `0`.
+   - Every brief passed `subagent-chain validate-brief <brief>`.
 2. **Announce wave launch concisely.** State wave number, agent count, roles, and tier per agent (`strong` / `medium` / `fast`).
 3. **Dispatch the entire wave concurrently.** Send each worker only its self-contained brief — never cross-pollute briefs with unrelated tasks.
 4. **Log execution telemetry.** Record `{ agent, task, start, end, status, retries, tokens }` for every worker (schema defined in `debugging-agent-systems`).

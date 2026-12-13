@@ -31,7 +31,7 @@ description: Use when breaking a scored specification into atomic subtasks, clas
    ```
 4. **Assign waves respecting caps.** Run the wave planner CLI to automatically schedule `depends_on` edges, file ownership, and `max_agents` into conflict-free waves:
    ```bash
-   node scripts/plan-waves.js <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
+   subagent-chain plan-waves <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
    ```
    Overflow tasks and dependent nodes roll into Wave 2+ automatically after their upstream dependencies verify.
 5. **Attach a verification criterion to every node.** Each node MUST specify the exact command, test file, or output schema that proves it succeeded.

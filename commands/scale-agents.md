@@ -11,10 +11,10 @@ Re-evaluate the active subagent count, wave plan, and caps mid-flight for an in-
 
 ## Execution Protocol
 
-Load `skills/adaptive-agent-scaling/SKILL.md` and run:
+Load `adaptive-agent-scaling` and run:
 
 ```bash
-node scripts/recommend-agent-count.js \
+subagent-chain scale \
   --score <1-5> \
   --subtasks <current_independent_subtasks> \
   --max-agents <cap> \

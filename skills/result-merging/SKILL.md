@@ -22,7 +22,7 @@ description: Use when combining verified outputs, diffs, or research findings fr
 1. **Collect all verified handoffs** from the completed wave into a single JSON array (or directory of JSON handoff files).
 2. **Run the merge CLI (with ownership enforcement):**
    ```bash
-   node scripts/merge-results.js <results-bundle.json> --plan <ownership-plan.json>
+   subagent-chain merge-results <results-bundle.json> --plan <ownership-plan.json>
    ```
    The script MUST exit `0`. It fails automatically if:
    - Any `completed` task lacks verification evidence (`exitCode === 0`).

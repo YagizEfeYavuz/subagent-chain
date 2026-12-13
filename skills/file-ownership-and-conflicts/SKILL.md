@@ -29,7 +29,7 @@ description: Use when assigning files to concurrent subagents, detecting write-w
 
 1. **List ownership per task (or generate waves automatically).** Create the wave ownership JSON manually, or generate it directly from your task DAG via:
    ```bash
-   node scripts/plan-waves.js <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
+   subagent-chain plan-waves <tasks-dag.json> --max-agents <cap> --out <ownership-plan.json>
    ```
    ```json
    {
@@ -41,7 +41,7 @@ description: Use when assigning files to concurrent subagents, detecting write-w
    ```
 2. **Run the conflict checker CLI:**
    ```bash
-   node scripts/check-conflicts.js <ownership-plan.json>
+   subagent-chain check-conflicts <ownership-plan.json>
    ```
 3. **Resolve every conflict before proceeding:**
    - **Option A (Merge ownership):** Assign tasks touching the same file to the same agent.

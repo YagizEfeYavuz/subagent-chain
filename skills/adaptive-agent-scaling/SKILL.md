@@ -5,7 +5,7 @@ description: Use when determining how many subagents to launch for a scored task
 
 # Adaptive Agent Scaling
 
-**Core rule:** Agent count scales with **independent subtasks**, Do not with raw task difficulty. A hard, tightly coupled task gets a stronger tier and deeper review, not more conflicting workers. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
+**Core rule:** Agent count scales with **independent subtasks**, not with raw task difficulty. A hard, tightly coupled task gets a stronger tier and deeper review, not more conflicting workers. _(Why: skipping this step is the most common cause of costly multi-agent rework.)_
 
 ## When to use
 
@@ -40,6 +40,8 @@ waves              = ceil(independent_subtasks / recommended_agents)
 | `4` | `6 - 10` | Mandatory two-stage review (`subagent-driven-development`) |
 | `5` | `10+` | Hierarchical sub-orchestrators (respecting `max_depth`); mandatory review at every level |
 
+The ranges describe the expected size, they are not targets. The launched count is always `min(independent_subtasks, effective_cap)`: with the default `max_agents` of 8, a Score 5 task runs at most 8 agents at once and queues the rest in waves.
+
 ## Mid-Flight Re-Scaling Rules
 
 Monitor live execution and adjust immediately when triggers fire:
@@ -59,7 +61,7 @@ Every mid-flight change MUST be logged with timestamp, previous count, new count
 2. **Apply the diminishing-returns gate** to every proposed agent slot. Drop any slot without an independent verifiable deliverable.
 3. **Run the recommendation CLI:**
    ```bash
-   node scripts/recommend-agent-count.js --score 4 --subtasks 7 --max-agents 8 --conflict-cap 8 --budget-cap 10 --model-limit 10
+   subagent-chain scale --score 4 --subtasks 7 --max-agents 8 --conflict-cap 8 --budget-cap 10 --model-limit 10
    ```
 4. **Announce count and rationale in ONE message:**
    Example: `"Score 4, 7 independent subtasks, cap 8 — launching 7 agents."`
